@@ -5,6 +5,7 @@ on:
     paths:
       - 'index.html'
       - 'portal-shell.html'
+      - 'assets/pc-library.js'
       - 'data/archive.json'
       - 'data/radar.json'
       - 'scripts/build_public_site.py'
@@ -33,6 +34,8 @@ jobs:
         run: |
           python tests/pages_bundle_test.py
           node tests/portal_ui_test.cjs
+          node tests/pc_library_test.cjs
+          node --check assets/pc-library.js
           python scripts/build_public_site.py
           node --check /tmp/cheongma-portal-check.js
 

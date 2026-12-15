@@ -59,6 +59,9 @@ def build(root=ROOT):
     for row, path in validated:
         if path:
             shutil.copyfile(path, out / row['url'][2:])
+    if (root / 'assets/pc-library.js').is_file():
+        (out / 'assets').mkdir(exist_ok=True)
+        shutil.copyfile(root / 'assets/pc-library.js', out / 'assets/pc-library.js')
     (out / '.nojekyll').touch()
     print(f'Public rows: {len(validated)}; private PC index excluded')
 

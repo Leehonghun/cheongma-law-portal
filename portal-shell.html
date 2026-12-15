@@ -123,7 +123,7 @@
 .radar-source{display:block;font-size:11px;color:#1B4332;margin-top:12px;overflow-wrap:anywhere;}
 .radar-insight{margin-bottom:16px;}.radar-insight strong{font-size:12px;}
 .radar-detail-status{margin-top:20px;font-size:10px!important;color:#85887F!important;}
-</style><style>.local-folder-branch{margin-left:7px;padding-left:7px;border-left:1px solid #E5E4DF;min-width:0}.local-folder-row{padding:2px 0}.local-folder-row summary{display:flex;align-items:center;gap:3px;cursor:pointer}.local-folder-row summary:before{content:'▸';font-size:10px;color:#8b9285}.local-folder-row details[open]>summary:before{content:'▾'}.local-folder-button{font-size:11px;line-height:1.6;text-align:left;padding:5px 4px;border-radius:5px;white-space:normal;overflow-wrap:anywhere;color:#646c60;max-width:100%}.local-folder-button:hover,.local-folder-button.selected{background:#EDF3EE;color:#1B4332}.local-folder-caption{font-size:11px;line-height:1.7;color:#757d70;overflow-wrap:anywhere}</style><style>.law-inspector-label{font-size:11px;font-weight:600;letter-spacing:.03em;color:#7c8577}.law-inspector-title{font-size:20px;font-weight:700;line-height:1.65;letter-spacing:-.03em;color:#1B4332;margin-top:12px}.law-inspector-date{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid #E5E4DF}.law-inspector-date>span{font-size:12px;color:#777e70}.law-inspector-date strong{font-size:19px;font-weight:600;color:#252b22}.law-inspector-date small{font-size:11px;color:#8b9284}.law-inspector-section{padding:22px 0;border-bottom:1px solid #E5E4DF}.law-inspector-section h3{font-size:12px;font-weight:700;color:#1B4332;margin-bottom:13px}.law-inspector-section ul{list-style:disc;padding-left:16px}.law-inspector-section li{font-size:12px;color:#4c5547;line-height:1.9;margin-bottom:12px;overflow-wrap:anywhere}.law-inspector-empty,.law-inspector-file{font-size:12px;line-height:1.9;color:#888f80;overflow-wrap:anywhere}.law-inspector-source,.law-inspector-foot{font-size:10px;line-height:1.9;color:#8d9487;margin-top:15px}.law-inspector-open{display:block;background:#1B4332;color:#fff;text-align:center;padding:12px;font-size:12px;border-radius:7px;margin-top:15px;font-weight:600}.law-inspector-link{display:block;color:#1B4332;font-size:11px;margin-top:14px}.law-inspector-section summary{font-size:11px;color:#1B4332;cursor:pointer;margin-bottom:10px}</style></head>
+</style><style>.local-folder-branch{margin-left:7px;padding-left:7px;border-left:1px solid #E5E4DF;min-width:0}.local-folder-row{padding:2px 0}.local-folder-row summary{display:flex;align-items:center;gap:3px;cursor:pointer}.local-folder-row summary:before{content:'▸';font-size:10px;color:#8b9285}.local-folder-row details[open]>summary:before{content:'▾'}.local-folder-button{font-size:11px;line-height:1.6;text-align:left;padding:5px 4px;border-radius:5px;white-space:normal;overflow-wrap:anywhere;color:#646c60;max-width:100%}.local-folder-button:hover,.local-folder-button.selected{background:#EDF3EE;color:#1B4332}.local-folder-caption{font-size:11px;line-height:1.7;color:#757d70;overflow-wrap:anywhere}</style><style>.law-inspector-label{font-size:11px;font-weight:600;letter-spacing:.03em;color:#7c8577}.law-inspector-title{font-size:20px;font-weight:700;line-height:1.65;letter-spacing:-.03em;color:#1B4332;margin-top:12px}.law-inspector-date{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid #E5E4DF}.law-inspector-date>span{font-size:12px;color:#777e70}.law-inspector-date strong{font-size:19px;font-weight:600;color:#252b22}.law-inspector-date small{font-size:11px;color:#8b9284}.law-inspector-section{padding:22px 0;border-bottom:1px solid #E5E4DF}.law-inspector-section h3{font-size:12px;font-weight:700;color:#1B4332;margin-bottom:13px}.law-inspector-section ul{list-style:disc;padding-left:16px}.law-inspector-section li{font-size:12px;color:#4c5547;line-height:1.9;margin-bottom:12px;overflow-wrap:anywhere}.law-inspector-empty,.law-inspector-file{font-size:12px;line-height:1.9;color:#888f80;overflow-wrap:anywhere}.law-inspector-source,.law-inspector-foot{font-size:10px;line-height:1.9;color:#8d9487;margin-top:15px}.law-inspector-open{display:block;background:#1B4332;color:#fff;text-align:center;padding:12px;font-size:12px;border-radius:7px;margin-top:15px;font-weight:600}.law-inspector-link{display:block;color:#1B4332;font-size:11px;margin-top:14px}.law-inspector-section summary{font-size:11px;color:#1B4332;cursor:pointer;margin-bottom:10px}</style><style>.pc-connect-button{font-size:12px;font-weight:600;color:#fff;background:#1B4332;border-radius:7px;padding:9px 13px;white-space:nowrap}.pc-connect-button:disabled{opacity:.5}.pc-disconnect-button{font-size:11px;color:#7c8476;padding:7px;white-space:nowrap}.pc-disconnect-button[hidden]{display:none}.pc-connect-help{font-size:12px;color:#7b8473;line-height:1.8;margin-top:12px}</style></head>
 <body class="min-h-screen flex flex-col lg:flex-row antialiased selection:bg-brand-100 selection:text-brand-900">
 
   <!-- =====================================================================
@@ -247,6 +247,8 @@
       </div>
 
       <div class="flex items-center gap-2 shrink-0">
+        <button type="button" id="btn-connect-pc" disabled class="pc-connect-button">PC 자료 연결</button>
+        <button type="button" id="btn-disconnect-pc" hidden class="pc-disconnect-button">연결 해제</button>
         <button
           type="button"
           id="btn-header-guide"
@@ -661,6 +663,7 @@
     </div>
   </div>
 
+  <script src="./assets/pc-library.js"></script>
   <script>
     /**
      * =========================================================================
@@ -695,7 +698,7 @@
       activeModule: ['127.0.0.1','localhost'].includes(location.hostname) ? 'archive' : 'radar', // 'radar' | 'archive' | 'uvalue' | 'gseed'
       archiveDB: [...DEFAULT_ARCHIVE_DB],
       radarDB: { ...DEFAULT_RADAR_DB },
-      archiveHome: true, homeQuery: '', homeEdition: 'ALL', homePage: 1, selectedFolderPath: '',
+      pcConnected: false, archiveHome: true, homeQuery: '', homeEdition: 'ALL', homePage: 1, selectedFolderPath: '',
       selectedServiceId: '01_녹색건축인증', // 'ALL' 또는 서비스 ID
       expandedServiceId: '',
       selectedSubCategory: '법규·인증기준',
@@ -728,7 +731,7 @@ function normalizeArchiveRow(r, localMode) {
     url:(localPath && r.local_read_allowed === true) ? raw : (restricted ? '' : ((publicPath || localPath) ? raw : '')),
     verified:r.status === '공식배포 근거 확인', officialUrl:/^https?:\/\//.test(r.source || '') ? r.source : '', fav:false};
 }
-async function loadPortalData(){const badge=document.getElementById('data-source-badge');try{const res=await fetch('./data/archive.json',{cache:'no-store'});if(!res.ok)throw Error('목록 연결 실패');const json=await res.json();const rows=Array.isArray(json)?json:json.rows||[];state.archiveDB=rows.map(r=>normalizeArchiveRow(r,json.mode==='local-only' && ['127.0.0.1','localhost'].includes(location.hostname)));state.selectedDocId=null;badge.textContent=(json.mode==='local-only'?'PC 연결 자료 ':'공개 자료 ')+rows.length.toLocaleString()+'건'}catch(e){state.archiveDB=[];badge.textContent='자료 연결 대기'}try{const res=await fetch('./data/radar.json',{cache:'no-store'});const d=await res.json();const count={};for(const r of d.records)for(const c of r.work_categories||[r.group])count[c]=(count[c]||0)+1;state.radarDB={records:d.records,statusText:'공식 수집 스냅샷 '+d.generated_at,kpis:[{label:'대상 사이트',value:d.summary.target_sites,sub:'등록 대상'},{label:'수집 성공 경로',value:d.source_success+'/'+d.source_active,sub:'정상 수집 기관 비율'},{label:'업무 관련 게시물',value:d.records.length,sub:'목록 기반 수집 자료'},{label:'지역 검색 확인',value:d.summary.city_query_last_success+'/'+d.summary.city_query_total,sub:'마지막 점검 기준'}],highlights:d.records.slice(0,5).map(r=>({key:r.key,tag:r.group,agency:r.source,date:r.date,title:r.title,url:r.url,summary:r.description||'원문 확인 전'})),categoryUpdates:Object.entries(count).map(([name,n])=>({name,count:n+'건',date:''})),schedules:[]}}catch(e){state.radarDB=DEFAULT_RADAR_DB}}
+async function loadPortalData(){const badge=document.getElementById('data-source-badge');try{const res=await fetch('./data/archive.json',{cache:'no-store'});if(!res.ok)throw Error('목록 연결 실패');const json=await res.json();const rows=Array.isArray(json)?json:json.rows||[];state.archiveDB=rows.map(r=>normalizeArchiveRow(r,json.mode==='local-only' && ['127.0.0.1','localhost'].includes(location.hostname)));state.selectedDocId=null;badge.textContent=rows.length?(json.mode==='local-only'?'PC 연결 자료 ':'공개 자료 ')+rows.length.toLocaleString()+'건':'PC 자료 연결 필요'}catch(e){state.archiveDB=[];badge.textContent='자료 연결 대기'}try{const res=await fetch('./data/radar.json',{cache:'no-store'});const d=await res.json();const count={};for(const r of d.records)for(const c of r.work_categories||[r.group])count[c]=(count[c]||0)+1;state.radarDB={records:d.records,statusText:'공식 수집 스냅샷 '+d.generated_at,kpis:[{label:'대상 사이트',value:d.summary.target_sites,sub:'등록 대상'},{label:'수집 성공 경로',value:d.source_success+'/'+d.source_active,sub:'정상 수집 기관 비율'},{label:'업무 관련 게시물',value:d.records.length,sub:'목록 기반 수집 자료'},{label:'지역 검색 확인',value:d.summary.city_query_last_success+'/'+d.summary.city_query_total,sub:'마지막 점검 기준'}],highlights:d.records.slice(0,5).map(r=>({key:r.key,tag:r.group,agency:r.source,date:r.date,title:r.title,url:r.url,summary:r.description||'원문 확인 전'})),categoryUpdates:Object.entries(count).map(([name,n])=>({name,count:n+'건',date:''})),schedules:[]}}catch(e){state.radarDB=DEFAULT_RADAR_DB}}
     function esc(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -1059,7 +1062,7 @@ async function loadPortalData(){const badge=document.getElementById('data-source
               e.stopPropagation();
               state.selectedDocId = doc.id;
               renderArchiveTableAndInspector();
-              if(doc.url)window.open(doc.url,'_blank','noopener');
+              if(doc.url)openPortalDocument(doc.url);
             });
           }
 
@@ -1091,6 +1094,42 @@ async function loadPortalData(){const badge=document.getElementById('data-source
       renderInspector();
     }
 
+
+
+    let pcOriginalRows=null;
+    let pcOriginalBadge='';
+    async function connectPcLibrary(){
+      try{
+        const connected=await window.PCLibrary.connect();
+        if(pcOriginalRows===null){pcOriginalRows=state.archiveDB;pcOriginalBadge=document.getElementById('data-source-badge').textContent;}
+        const ids=new Set(connected.rows.map(r=>r.id));
+        state.archiveDB=connected.rows.map(r=>{
+          const doc=normalizeArchiveRow(r,false);
+          doc.url='#pc-file-'+r.id;doc.isConfidential=true;
+          doc.law_body_url=ids.has(r.law_body_id)?'#pc-file-'+r.law_body_id:'';
+          doc.project_applicability_approved=false;return doc;
+        });
+        state.pcConnected=true;state.archiveHome=true;state.selectedFolderPath='';state.selectedDocId=null;state.homeQuery='';state.homeEdition='ALL';state.homePage=1;
+        document.getElementById('data-source-badge').textContent='PC 폴더 연결 · '+connected.rows.length.toLocaleString()+'건';
+        document.getElementById('btn-connect-pc').textContent='PC 다시 연결';
+        document.getElementById('btn-disconnect-pc').hidden=false;
+        if(document.getElementById('home-search'))document.getElementById('home-search').value='';
+        renderArchiveAll();switchModule('archive');showToast('PC 자료 '+connected.rows.length.toLocaleString()+'건을 연결했습니다. 파일은 외부로 전송되지 않습니다.');
+      }catch(error){if(error.name!=='AbortError')showToast(error.message||'PC 폴더 연결을 확인해 주세요.');}
+    }
+    function disconnectPcLibrary(){
+      window.PCLibrary.disconnect();state.pcConnected=false;
+      if(pcOriginalRows!==null)state.archiveDB=pcOriginalRows;
+      pcOriginalRows=null;state.selectedDocId=null;state.archiveHome=true;state.homeQuery='';state.homeEdition='ALL';
+      document.getElementById('data-source-badge').textContent=pcOriginalBadge||'PC 자료 연결 필요';
+      document.getElementById('btn-connect-pc').textContent='PC 자료 연결';document.getElementById('btn-disconnect-pc').hidden=true;
+      if(document.getElementById('home-search'))document.getElementById('home-search').value='';
+      renderArchiveAll();
+    }
+    function openPortalDocument(url){
+      if(window.PCLibrary?.isReference(url))window.PCLibrary.open(url).catch(error=>showToast(error.message));
+      else if(url)window.open(url,'_blank','noopener');
+    }
 
     function renderLawInspector(doc){
       const confirmed=doc.law_date_verified===true&&/^\d{4}-\d{2}-\d{2}$/.test(doc.law_effective_date||'');
@@ -1254,7 +1293,7 @@ async function loadPortalData(){const badge=document.getElementById('data-source
     function renderArchiveHome(){
       const box=document.getElementById('archive-home');
       if(!document.getElementById('home-search')){
-        box.innerHTML=`<header><div class="home-eyebrow">업무자료실 / HOME</div><h1>자료실 홈</h1></header>
+        box.innerHTML=`<header><div class="home-eyebrow">업무자료실 / HOME</div><h1>자료실 홈</h1><p id="pc-connect-help" class="pc-connect-help"></p></header>
         <section class="home-search-section" aria-label="통합 검색 및 판본 필터"><input id="home-search" type="search" placeholder="전체 자료에서 자료명, 용역명, 기준 검색" aria-label="전체 자료 통합 검색"><div class="home-filter-label">적용 기준·판본 빠른 필터</div><div id="home-editions" class="home-filters"></div></section>
         <section><div class="home-section-title"><h2>전문 용역별 자료실</h2><span id="home-count"></span></div><div id="home-services" class="home-service-grid"></div></section>
         <section><div class="home-section-title"><h2 id="home-results-heading">최근 업데이트 자료</h2><span id="home-results-caption">자료에 기록된 추가·개정일 순 · 최대 10건</span></div><div class="home-table-wrap"><table class="home-table"><thead><tr><th>분류</th><th>용역명</th><th>자료명</th><th>적용 판본</th><th>형식</th><th>열기</th></tr></thead><tbody id="home-recent"></tbody></table></div><div id="home-pagination" class="home-section-title" style="margin-top:14px"></div></section>`;
@@ -1262,6 +1301,7 @@ async function loadPortalData(){const badge=document.getElementById('data-source
         document.getElementById('home-search').oninput=e=>{state.homeQuery=e.target.value;state.homePage=1;state.selectedDocId=null;renderArchiveHome();};
       }
       const docs=getHomeDocs();
+      document.getElementById('pc-connect-help').textContent=state.pcConnected?'이 페이지에서 선택한 PC 폴더만 읽습니다. 새로 열거나 새로고침하면 다시 연결해 주세요.':state.archiveDB.length?'':'상단 「PC 자료 연결」을 눌러 바탕화면의 「청마 업무자료실」 폴더를 선택해 주세요. 파일은 업로드되지 않습니다.';
       document.getElementById('home-count').textContent=`13개 용역 · ${docs.length.toLocaleString()}건`;
       const pills=document.getElementById('home-editions');pills.innerHTML='';
       for(const [id,label] of HOME_EDITIONS){const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.className=state.homeEdition===id?'active':'';btn.setAttribute('aria-pressed',String(state.homeEdition===id));btn.onclick=()=>{state.homeEdition=id;state.homePage=1;state.selectedDocId=null;renderArchiveHome();};pills.appendChild(btn);}
@@ -1278,7 +1318,7 @@ async function loadPortalData(){const badge=document.getElementById('data-source
       if(!recent.some(d=>d.id===state.selectedDocId))state.selectedDocId=null;
       for(const doc of recent){const tr=document.createElement('tr');tr.tabIndex=0;tr.className=doc.id===state.selectedDocId?'selected':'';const svc=SERVICES.find(s=>s.id===doc.serviceId);tr.innerHTML=`<td>${esc(doc.category)}</td><td>${esc(svc?.label||doc.serviceId)}</td><td class="home-document-title">${esc(doc.title)}</td><td>${esc(doc.edition||'미정')}</td><td>${esc(doc.ext)}</td><td>${doc.isConfidential?'<span>사내PC 전용</span> ':''}${doc.url?'<button type="button">열기 ↗</button>':'연결 미정'}</td>`;
         const select=()=>{state.selectedDocId=doc.id;renderArchiveHome();};tr.onclick=select;tr.onkeydown=e=>{if(e.target===tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select();}};
-        const open=tr.querySelector('button');if(open)open.onclick=e=>{e.stopPropagation();select();window.open(doc.url,'_blank','noopener');};tbody.appendChild(tr);}
+        const open=tr.querySelector('button');if(open)open.onclick=e=>{e.stopPropagation();select();openPortalDocument(doc.url);};tbody.appendChild(tr);}
       if(!recent.length)tbody.innerHTML='<tr><td colspan="6" class="home-empty">조건에 맞는 자료가 없습니다.</td></tr>';
       renderInspector();
     }
@@ -1483,6 +1523,9 @@ async function loadPortalData(){const badge=document.getElementById('data-source
     // 이벤트 바인딩 & 초기화
     // =========================================================================
     function bindEvents() {
+      document.getElementById('btn-connect-pc').addEventListener('click',connectPcLibrary);
+      document.getElementById('btn-disconnect-pc').addEventListener('click',disconnectPcLibrary);
+      window.addEventListener('pc-library-error',e=>showToast(e.detail));
       document.querySelectorAll('.module-btn').forEach((btn) => {
         btn.addEventListener('click', () => switchModule(btn.dataset.module));
       });
@@ -1593,6 +1636,7 @@ async function loadPortalData(){const badge=document.getElementById('data-source
       updateUValueCalc();
       renderGseedSimulator();
       switchModule(state.activeModule);
+      document.getElementById('btn-connect-pc').disabled=false;
     });
   </script>
 </body>
