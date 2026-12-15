@@ -48,6 +48,11 @@ jobs:
       - name: Prepare static site only
         run: |
           python scripts/build_public_site.py
+      - name: Wait for competing built-in Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PORTAL_HEAD: ${{ github.sha }}
+        run: python scripts/wait_builtin_pages.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload verified static site
