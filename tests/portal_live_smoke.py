@@ -8,7 +8,8 @@ from playwright.sync_api import sync_playwright
 URL = os.environ.get('PUBLIC_SITE_URL', 'https://leehonghun.github.io/cheongma-law-portal/')
 with sync_playwright() as p:
     browser = p.chromium.launch(headless=True)
-    page = browser.new_page(viewport={'width': 1440, 'height': 1000}, locale='ko-KR')
+    context = browser.new_context(viewport={'width': 1440, 'height': 1000}, locale='ko-KR')
+    page = context.new_page()
     errors = []
     page.on('pageerror', lambda e: errors.append(str(e)))
     response = page.goto(URL, wait_until='networkidle')

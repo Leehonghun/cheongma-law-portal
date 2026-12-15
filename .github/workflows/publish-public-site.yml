@@ -2,16 +2,6 @@ name: Publish public Cheongma law portal
 on:
   push:
     branches: [main]
-    paths:
-      - 'index.html'
-      - 'portal-shell.html'
-      - 'assets/pc-library.js'
-      - 'data/archive.json'
-      - 'data/radar.json'
-      - 'scripts/build_public_site.py'
-      - 'tests/pages_bundle_test.py'
-      - 'archive-files/**'
-      - '.github/workflows/publish-public-site.yml'
   workflow_dispatch:
 
 permissions:
