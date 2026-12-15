@@ -54,8 +54,22 @@ with sync_playwright() as p:
         assert download.value.suggested_filename == '합성자료.hwp'
         assert Path(download.value.path()).read_bytes() == b'PC-only synthetic test document'
         assert not [(method, url) for method, url in requests if method != 'GET' or '합성' in url or 'pc-file-' in url], requests
+        # Close the page, retaining the same browser profile, then restore the list
+        # from real IndexedDB without selecting the folder again.
+        context = page.context
+        page.close()
+        page = context.new_page()
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.goto(URL, wait_until='networkidle')
+        page.wait_for_function("document.getElementById('data-source-badge').textContent.includes('PC 목록 복원')")
+        page.locator('#home-search').fill('합성자료')
+        assert page.locator('#home-recent tr').count() == 1
+        assert page.locator('#btn-connect-pc').inner_text() == 'PC 폴더 재연결'
         page.locator('#btn-disconnect-pc').click()
-        assert page.locator('#btn-disconnect-pc').is_hidden()
+        page.locator('#btn-disconnect-pc').wait_for(state='hidden')
+        page.reload(wait_until='networkidle')
+        page.wait_for_function("!document.getElementById('btn-connect-pc').disabled")
+        assert 'PC 목록 복원' not in page.locator('#data-source-badge').inner_text()
     page.screenshot(path='live-portal.png', full_page=True)
     assert not errors, errors
     browser.close()

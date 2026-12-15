@@ -663,7 +663,7 @@
     </div>
   </div>
 
-  <script src="./assets/pc-library.js"></script>
+  <script src="./assets/pc-library.js?v=remember-20261215"></script>
   <script>
     /**
      * =========================================================================
@@ -1098,27 +1098,33 @@ async function loadPortalData(){const badge=document.getElementById('data-source
 
     let pcOriginalRows=null;
     let pcOriginalBadge='';
-    async function connectPcLibrary(){
-      try{
-        const connected=await window.PCLibrary.connect();
-        if(pcOriginalRows===null){pcOriginalRows=state.archiveDB;pcOriginalBadge=document.getElementById('data-source-badge').textContent;}
-        const ids=new Set(connected.rows.map(r=>r.id));
-        state.archiveDB=connected.rows.map(r=>{
-          const doc=normalizeArchiveRow(r,false);
-          doc.url='#pc-file-'+r.id;doc.isConfidential=true;
-          doc.law_body_url=ids.has(r.law_body_id)?'#pc-file-'+r.law_body_id:'';
-          doc.project_applicability_approved=false;return doc;
-        });
-        state.pcConnected=true;state.archiveHome=true;state.selectedFolderPath='';state.selectedDocId=null;state.homeQuery='';state.homeEdition='ALL';state.homePage=1;
-        document.getElementById('data-source-badge').textContent='PC 폴더 연결 · '+connected.rows.length.toLocaleString()+'건';
-        document.getElementById('btn-connect-pc').textContent='PC 다시 연결';
-        document.getElementById('btn-disconnect-pc').hidden=false;
-        if(document.getElementById('home-search'))document.getElementById('home-search').value='';
-        renderArchiveAll();switchModule('archive');showToast('PC 자료 '+connected.rows.length.toLocaleString()+'건을 연결했습니다. 파일은 외부로 전송되지 않습니다.');
-      }catch(error){if(error.name!=='AbortError')showToast(error.message||'PC 폴더 연결을 확인해 주세요.');}
+    function applyPcConnection(connected,automatic=false){
+      if(pcOriginalRows===null){pcOriginalRows=state.archiveDB;pcOriginalBadge=document.getElementById('data-source-badge').textContent;}
+      const ids=new Set(connected.rows.map(r=>r.id));
+      state.archiveDB=connected.rows.map(r=>{
+        const doc=normalizeArchiveRow(r,false);doc.url='#pc-file-'+r.id;doc.isConfidential=true;
+        doc.law_body_url=ids.has(r.law_body_id)?'#pc-file-'+r.law_body_id:'';doc.project_applicability_approved=false;return doc;
+      });
+      state.pcConnected=true;state.pcNeedsAccess=!connected.readable;state.pcNeedsPermission=Boolean(connected.needsPermission);state.pcRemembered=Boolean(connected.remembered);
+      state.archiveHome=true;state.selectedFolderPath='';state.selectedDocId=null;state.homeQuery='';state.homeEdition='ALL';state.homePage=1;
+      document.getElementById('data-source-badge').textContent=(connected.readable?'PC 폴더 연결 · ':'PC 목록 복원 · ')+connected.rows.length.toLocaleString()+'건';
+      document.getElementById('btn-connect-pc').textContent=connected.readable?'PC 자료 새로 읽기':connected.needsPermission?'PC 읽기 재허용':'PC 폴더 재연결';
+      document.getElementById('btn-disconnect-pc').hidden=false;
+      if(document.getElementById('home-search'))document.getElementById('home-search').value='';
+      renderArchiveAll();switchModule('archive');
+      if(!automatic)showToast(connected.remembered?'PC 연결을 이 브라우저에 기억했습니다. 파일은 외부로 전송되지 않습니다.':'브라우저 저장이 지원되지 않아 이번 창에서만 연결됩니다.');
     }
-    function disconnectPcLibrary(){
-      window.PCLibrary.disconnect();state.pcConnected=false;
+    async function connectPcLibrary(){
+      try{applyPcConnection(await window.PCLibrary.connect());}
+      catch(error){if(error.name!=='AbortError')showToast(error.message||'PC 폴더 연결을 확인해 주세요.');}
+    }
+    async function restorePcLibrary(){
+      try{const saved=await window.PCLibrary.restore();if(saved)applyPcConnection(saved,true);}
+      catch{showToast('저장된 PC 연결을 읽지 못했습니다. 폴더를 다시 연결해 주세요.');}
+    }
+    async function disconnectPcLibrary(){
+      try{await window.PCLibrary.disconnect();}catch{showToast('브라우저에 저장된 연결을 지우지 못했습니다. 다시 시도해 주세요.');return;}
+      state.pcConnected=false;state.pcNeedsAccess=false;state.pcRemembered=false;
       if(pcOriginalRows!==null)state.archiveDB=pcOriginalRows;
       pcOriginalRows=null;state.selectedDocId=null;state.archiveHome=true;state.homeQuery='';state.homeEdition='ALL';
       document.getElementById('data-source-badge').textContent=pcOriginalBadge||'PC 자료 연결 필요';
@@ -1301,7 +1307,7 @@ async function loadPortalData(){const badge=document.getElementById('data-source
         document.getElementById('home-search').oninput=e=>{state.homeQuery=e.target.value;state.homePage=1;state.selectedDocId=null;renderArchiveHome();};
       }
       const docs=getHomeDocs();
-      document.getElementById('pc-connect-help').textContent=state.pcConnected?'이 페이지에서 선택한 PC 폴더만 읽습니다. 새로 열거나 새로고침하면 다시 연결해 주세요.':state.archiveDB.length?'':'상단 「PC 자료 연결」을 눌러 바탕화면의 「청마 업무자료실」 폴더를 선택해 주세요. 파일은 업로드되지 않습니다.';
+      document.getElementById('pc-connect-help').textContent=state.pcConnected?(state.pcNeedsAccess?(state.pcNeedsPermission?'저장된 자료목록을 복원했습니다. 파일을 열려면 상단 「PC 읽기 재허용」을 눌러 주세요.':'저장된 자료목록을 복원했습니다. 이 브라우저에서는 파일을 열 때 PC 폴더 재연결이 필요합니다.'):(state.pcRemembered?'연결정보는 이 브라우저에만 저장됩니다. 「연결 해제」하면 저장된 목록도 지워집니다.':'이 브라우저에서 저장이 차단되어 이번 창에서만 연결됩니다.')):state.archiveDB.length?'':'상단 「PC 자료 연결」을 눌러 바탕화면의 「청마 업무자료실」 폴더를 선택해 주세요. 파일은 업로드되지 않습니다.';
       document.getElementById('home-count').textContent=`13개 용역 · ${docs.length.toLocaleString()}건`;
       const pills=document.getElementById('home-editions');pills.innerHTML='';
       for(const [id,label] of HOME_EDITIONS){const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.className=state.homeEdition===id?'active':'';btn.setAttribute('aria-pressed',String(state.homeEdition===id));btn.onclick=()=>{state.homeEdition=id;state.homePage=1;state.selectedDocId=null;renderArchiveHome();};pills.appendChild(btn);}
@@ -1636,6 +1642,7 @@ async function loadPortalData(){const badge=document.getElementById('data-source
       updateUValueCalc();
       renderGseedSimulator();
       switchModule(state.activeModule);
+      await restorePcLibrary();
       document.getElementById('btn-connect-pc').disabled=false;
     });
   </script>
