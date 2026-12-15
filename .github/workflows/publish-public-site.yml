@@ -4,7 +4,11 @@ on:
     branches: [main]
     paths:
       - 'index.html'
-      - 'tests/public_smoke.py'
+      - 'data/archive.json'
+      - 'data/radar.json'
+      - 'scripts/build_public_site.py'
+      - 'tests/pages_bundle_test.py'
+      - 'archive-files/**'
       - '.github/workflows/publish-public-site.yml'
   workflow_dispatch:
 
@@ -24,35 +28,11 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - name: Validate public snapshot and JavaScript
+      - name: Validate Pages bundle and JavaScript
         run: |
-          python - <<'PY'
-          from pathlib import Path
-          import json, re
-          s=Path('index.html').read_text(encoding='utf-8')
-          m=re.search(r'<script id="radar-data" type="application/json">([\s\S]*?)</script>',s)
-          assert m, "Site payload missing"
-          d=json.loads(m.group(1))
-          assert len(d["records"])>=50, "Relevant reference coverage regression"
-          assert len(d.get("work_coverage",[]))==15, "Department work coverage missing"
-          assert all(r.get("work_categories") for r in d["records"]), "Unrelated public record"
-          assert d["summary"]["target_sites"]==36, "Displayed target scope mismatch"
-          assert all(not r["key"].startswith("eims_") for r in d["records"]), "Excluded EIMS post leaked"
-          assert all(s["id"]!="S07" for s in d["sources"]), "Excluded EIMS target leaked"
-          city=d["summary"]["city_query_last_success"]
-          total=d["summary"]["city_query_total"]
-          assert total==17 and isinstance(city,int) and 0<=city<=total, "City coverage diagnostic invalid"
-          assert d["summary"]["manual_cities"]==total-city, "City pending/success totals inconsistent"
-          assert 'id="dashboard-stats"' in s and 'id="work-updates"' in s
-          assert 'action="/logout"' not in s and '__Host-cm_session' not in s
-          for item in ('AUTH_USERS_JSON','SESSION_SIGNING_KEY','private-users','private-secrets'):
-              assert item not in s, "Protected deployment credential string leaked"
-          js=re.search(r'<script>\s*\(\(\)=>\{[\s\S]*?\}\)\(\);\s*</script>',s)
-          assert js, "Dashboard JS missing"
-          Path('/tmp/cheongma-public.js').write_text(js.group(0).replace('<script>','').replace('</script>',''),encoding='utf-8')
-          print("Public snapshot:",len(d["records"]),"records, city searches verified",city,"/",total)
-          PY
-          node --check /tmp/cheongma-public.js
+          python tests/pages_bundle_test.py
+          python scripts/build_public_site.py
+          node --check /tmp/cheongma-portal-check.js
 
   deploy:
     needs: verify
@@ -65,9 +45,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Prepare static site only
         run: |
-          mkdir -p public
-          cp index.html public/index.html
-          touch public/.nojekyll
+          python scripts/build_public_site.py
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload verified static site
@@ -112,28 +90,26 @@ jobs:
         with:
           artifact_name: github-pages-${{ github.run_attempt }}
 
+
   test_public_site:
     needs: deploy
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install Playwright
+      - name: Install browser verification
         run: |
           python -m pip install playwright==1.56.0
           python -m playwright install --with-deps chromium
-      - name: Verify publicly served browser UI
-        env:
-          PUBLIC_SITE_URL: https://leehonghun.github.io/cheongma-law-portal/
-        run: python tests/public_smoke.py
-      - name: Preserve public-site screenshot
+      - name: Verify deployed portal
+        run: python tests/portal_live_smoke.py
+      - name: Preserve screenshot
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: live-law-portal-screenshot
+          name: live-portal-screen
           path: live-portal.png
           if-no-files-found: warn
-          retention-days: 14

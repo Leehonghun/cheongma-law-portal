@@ -1,0 +1,11 @@
+/data/archive.local.json
+/data/file-map.local.json
+/data/review.local.json
+/review.local.html
+/archive-files/
+/private-local/
+*.local.zip
+__pycache__/
+
+/public/
+*.local.html
