@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location('pack', ROOT / 'scripts/build_public_site.py')
 pack = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(pack)
-html = (ROOT / 'index.html').read_text(encoding='utf-8')
+html = (ROOT / ('portal-shell.html' if (ROOT / 'portal-shell.html').is_file() else 'index.html')).read_text(encoding='utf-8')
 assert 'width: 90px' in html and '.module-btn { white-space: nowrap;' in html
 assert '정상 수집 기관 비율' in html and '전체 법규 검증 아님' not in html
 scripts = re.findall(r'<script>(.*?)</script>', html, re.S)
@@ -81,3 +81,17 @@ with tempfile.TemporaryDirectory() as tmp:
         server.shutdown()
         server.server_close()
 print('Pages packaging and exclusion checks passed')
+
+with tempfile.TemporaryDirectory() as tmp:
+    root = Path(tmp)
+    (root / 'data').mkdir()
+    (root / 'data/archive.json').write_text('{"rows": []}', encoding='utf-8')
+    (root / 'portal-shell.html').write_text(html, encoding='utf-8')
+    new_snapshot = {'records': [{'key': str(i)} for i in range(101)]}
+    incoming = '<script id="radar-data" type="application/json">' + json.dumps(new_snapshot) + '</script>'
+    (root / 'index.html').write_text(incoming, encoding='utf-8')
+    pack.build(root)
+    assert (root / 'public/index.html').read_text(encoding='utf-8') == html
+    assert json.loads((root / 'public/data/radar.json').read_text(encoding='utf-8')) == new_snapshot
+    assert (root / 'public/radar-classic.html').read_text(encoding='utf-8') == incoming
+print('Collector refresh preserved editorial shell and updated only public snapshot')

@@ -4,6 +4,7 @@ on:
     branches: [main]
     paths:
       - 'index.html'
+      - 'portal-shell.html'
       - 'data/archive.json'
       - 'data/radar.json'
       - 'scripts/build_public_site.py'

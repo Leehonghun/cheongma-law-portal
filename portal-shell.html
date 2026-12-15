@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>(주)청마 건축환경부 업무지원포털</title>
+  <!-- Tailwind CSS -->
+  
+  <!-- 폰트: Pretendard + Inter -->
+  
+  
+  
+
+  
+
+  <style>
+    /* 건축 설계사무소 스튜디오 톤: 높은 가독성과 넓은 여백 중심 */
+    html, body {
+      background-color: #F7F8FA;
+      color: #0F172A;
+      font-feature-settings: "tnum" 1;
+      overflow-x: hidden;
+    }
+
+    /* 데스크톱 고정 레이아웃 비율 */
+    @media (min-width: 1024px) {
+      .module-rail {
+        width: 90px;
+        min-width: 90px;
+      }
+      .service-tree-pane {
+        width: 248px;
+        min-width: 248px;
+      }
+      .inspector-pane {
+        width: 348px;
+        min-width: 348px;
+      }
+    }
+
+    .module-btn { white-space: nowrap; }
+    @media (min-width: 1024px) { .module-rail { padding-left: 6px; padding-right: 6px; } .module-rail .module-btn { width: 100%; } }
+
+    /* 절제된 스크롤바 */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+
+    /* 가로 판본 바 스크롤바 숨김 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;font-family:Noto Sans KR,Inter,-apple-system,BlinkMacSystemFont,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-tap-highlight-color:transparent}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{color:inherit;font-family:inherit;font-feature-settings:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.container{width:100%}@media (min-width:640px){.container{max-width:640px}}@media (min-width:768px){.container{max-width:768px}}@media (min-width:1024px){.container{max-width:1024px}}@media (min-width:1280px){.container{max-width:1280px}}@media (min-width:1536px){.container{max-width:1536px}}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.bottom-5{bottom:1.25rem}.left-3\.5{left:.875rem}.right-5{right:1.25rem}.top-1\/2{top:50%}.z-30{z-index:30}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.ml-1{margin-left:.25rem}.ml-3{margin-left:.75rem}.mr-2{margin-right:.5rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-7{height:1.75rem}.h-px{height:1px}.max-h-64{max-height:16rem}.max-h-\[75vh\]{max-height:75vh}.min-h-screen{min-height:100vh}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-12{width:3rem}.w-14{width:3.5rem}.w-16{width:4rem}.w-20{width:5rem}.w-24{width:6rem}.w-32{width:8rem}.w-4{width:1rem}.w-48{width:12rem}.w-5{width:1.25rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[660px\]{min-width:660px}.max-w-2xl{max-width:42rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.list-inside{list-style-position:inside}.list-disc{list-style-type:disc}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.items-baseline{align-items:baseline}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-0\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.125rem*var(--tw-space-y-reverse));margin-top:calc(.125rem*(1 - var(--tw-space-y-reverse)))}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.25rem*var(--tw-space-y-reverse));margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.375rem*var(--tw-space-y-reverse));margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.5rem*var(--tw-space-y-reverse));margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.625rem*var(--tw-space-y-reverse));margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.75rem*var(--tw-space-y-reverse));margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1rem*var(--tw-space-y-reverse));margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)))}.space-y-5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1.25rem*var(--tw-space-y-reverse));margin-top:calc(1.25rem*(1 - var(--tw-space-y-reverse)))}.space-y-6>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1.5rem*var(--tw-space-y-reverse));margin-top:calc(1.5rem*(1 - var(--tw-space-y-reverse)))}.divide-y>:not([hidden])~:not([hidden]){--tw-divide-y-reverse:0;border-bottom-width:calc(1px*var(--tw-divide-y-reverse));border-top-width:calc(1px*(1 - var(--tw-divide-y-reverse)))}.divide-slate-100>:not([hidden])~:not([hidden]){--tw-divide-opacity:1;border-color:rgb(241 245 249/var(--tw-divide-opacity,1))}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis}.truncate,.whitespace-nowrap{white-space:nowrap}.break-all{word-break:break-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138/var(--tw-border-opacity,1))}.border-brand-800{--tw-border-opacity:1;border-color:rgb(15 76 92/var(--tw-border-opacity,1))}.border-brand-800\/20{border-color:rgba(15,76,92,.2)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249/var(--tw-border-opacity,1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240/var(--tw-border-opacity,1))}.border-slate-200\/80{border-color:rgba(226,232,240,.8)}.border-transparent{border-color:transparent}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235/var(--tw-bg-opacity,1))}.bg-brand-50{--tw-bg-opacity:1;background-color:rgb(242 248 250/var(--tw-bg-opacity,1))}.bg-brand-50\/70{background-color:rgba(242,248,250,.7)}.bg-brand-800{--tw-bg-opacity:1;background-color:rgb(15 76 92/var(--tw-bg-opacity,1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245/var(--tw-bg-opacity,1))}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240/var(--tw-bg-opacity,1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.bg-slate-50\/40{background-color:rgba(248,250,252,.4)}.bg-slate-50\/50{background-color:rgba(248,250,252,.5)}.bg-slate-50\/70{background-color:rgba(248,250,252,.7)}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42/var(--tw-bg-opacity,1))}.bg-slate-900\/40{background-color:rgba(15,23,42,.4)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.p-2\.5{padding:.625rem}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-1{padding-left:.25rem;padding-right:.25rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-bottom:.125rem;padding-top:.125rem}.py-1{padding-bottom:.25rem;padding-top:.25rem}.py-1\.5{padding-bottom:.375rem;padding-top:.375rem}.py-14{padding-bottom:3.5rem;padding-top:3.5rem}.py-2{padding-bottom:.5rem;padding-top:.5rem}.py-2\.5{padding-bottom:.625rem;padding-top:.625rem}.py-3{padding-bottom:.75rem;padding-top:.75rem}.py-3\.5{padding-bottom:.875rem;padding-top:.875rem}.py-4{padding-bottom:1rem;padding-top:1rem}.pb-0\.5{padding-bottom:.125rem}.pb-3{padding-bottom:.75rem}.pl-10{padding-left:2.5rem}.pl-2\.5{padding-left:.625rem}.pl-3{padding-left:.75rem}.pl-4{padding-left:1rem}.pr-2{padding-right:.5rem}.pr-4{padding-right:1rem}.pt-0\.5{padding-top:.125rem}.pt-1{padding-top:.25rem}.pt-2{padding-top:.5rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11\.5px\]{font-size:11.5px}.text-\[11px\]{font-size:11px}.text-\[13\.5px\]{font-size:13.5px}.text-\[9\.5px\]{font-size:9.5px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11/var(--tw-text-opacity,1))}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14/var(--tw-text-opacity,1))}.text-brand-100{--tw-text-opacity:1;color:rgb(230 241 244/var(--tw-text-opacity,1))}.text-brand-800{--tw-text-opacity:1;color:rgb(15 76 92/var(--tw-text-opacity,1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153/var(--tw-text-opacity,1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87/var(--tw-text-opacity,1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105/var(--tw-text-opacity,1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-slate-400::-moz-placeholder{--tw-placeholder-opacity:1;color:rgb(148 163 184/var(--tw-placeholder-opacity,1))}.placeholder-slate-400::placeholder{--tw-placeholder-opacity:1;color:rgb(148 163 184/var(--tw-placeholder-opacity,1))}.accent-brand-800{accent-color:#0f4c5c}.opacity-75{opacity:.75}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-\[1px\]{--tw-backdrop-blur:blur(1px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-duration:.15s;transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-colors{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}.selection\:bg-brand-100 ::-moz-selection{--tw-bg-opacity:1;background-color:rgb(230 241 244/var(--tw-bg-opacity,1))}.selection\:bg-brand-100 ::selection{--tw-bg-opacity:1;background-color:rgb(230 241 244/var(--tw-bg-opacity,1))}.selection\:text-brand-900 ::-moz-selection{--tw-text-opacity:1;color:rgb(9 49 60/var(--tw-text-opacity,1))}.selection\:text-brand-900 ::selection{--tw-text-opacity:1;color:rgb(9 49 60/var(--tw-text-opacity,1))}.selection\:bg-brand-100::-moz-selection{--tw-bg-opacity:1;background-color:rgb(230 241 244/var(--tw-bg-opacity,1))}.selection\:bg-brand-100::selection{--tw-bg-opacity:1;background-color:rgb(230 241 244/var(--tw-bg-opacity,1))}.selection\:text-brand-900::-moz-selection{--tw-text-opacity:1;color:rgb(9 49 60/var(--tw-text-opacity,1))}.selection\:text-brand-900::selection{--tw-text-opacity:1;color:rgb(9 49 60/var(--tw-text-opacity,1))}.hover\:bg-brand-900:hover{--tw-bg-opacity:1;background-color:rgb(9 49 60/var(--tw-bg-opacity,1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249/var(--tw-bg-opacity,1))}.hover\:bg-slate-200\/70:hover{background-color:rgba(226,232,240,.7)}.hover\:bg-slate-200\/80:hover{background-color:rgba(226,232,240,.8)}.hover\:bg-slate-50:hover{--tw-bg-opacity:1;background-color:rgb(248 250 252/var(--tw-bg-opacity,1))}.hover\:bg-slate-50\/90:hover{background-color:rgba(248,250,252,.9)}.hover\:text-brand-800:hover{--tw-text-opacity:1;color:rgb(15 76 92/var(--tw-text-opacity,1))}.hover\:text-slate-500:hover{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.hover\:text-slate-700:hover{--tw-text-opacity:1;color:rgb(51 65 85/var(--tw-text-opacity,1))}.hover\:text-slate-900:hover{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.hover\:underline:hover{text-decoration-line:underline}.focus\:border-brand-800:focus{--tw-border-opacity:1;border-color:rgb(15 76 92/var(--tw-border-opacity,1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-brand-800\/10:focus{--tw-ring-color:rgba(15,76,92,.1)}.group:hover .group-hover\:bg-brand-900{--tw-bg-opacity:1;background-color:rgb(9 49 60/var(--tw-bg-opacity,1))}@media (min-width:640px){.sm\:inline{display:inline}.sm\:inline-flex{display:inline-flex}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-end{align-items:flex-end}.sm\:self-auto{align-self:auto}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:768px){.md\:inline{display:inline}.md\:flex-row{flex-direction:row}}@media (min-width:1024px){.lg\:sticky{position:sticky}.lg\:top-0{top:0}.lg\:col-span-2{grid-column:span 2/span 2}.lg\:mr-0{margin-right:0}.lg\:block{display:block}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:h-\[calc\(100vh-49px\)\]{height:calc(100vh - 49px)}.lg\:h-screen{height:100vh}.lg\:max-h-none{max-height:none}.lg\:w-14{width:3.5rem}.lg\:w-auto{width:auto}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}.lg\:flex-row{flex-direction:row}.lg\:flex-col{flex-direction:column}.lg\:gap-1\.5{gap:.375rem}.lg\:gap-2{gap:.5rem}.lg\:gap-5{gap:1.25rem}.lg\:border-b-0{border-bottom-width:0}.lg\:border-l{border-left-width:1px}.lg\:border-r{border-right-width:1px}.lg\:border-t-0{border-top-width:0}.lg\:p-4{padding:1rem}.lg\:p-6{padding:1.5rem}.lg\:p-7{padding:1.75rem}.lg\:p-8{padding:2rem}.lg\:px-7{padding-left:1.75rem;padding-right:1.75rem}.lg\:py-5{padding-bottom:1.25rem;padding-top:1.25rem}.lg\:text-2xl{font-size:1.5rem;line-height:2rem}}</style><style>
+/* Editorial palette retained across the archive, including existing utility classes. */
+#view-archive {background:#FAF9F6;color:#18181B;--tw-ring-color:#1B43321a;}
+#view-archive [class*="text-brand-"] {color:#1B4332;}
+#view-archive [class*="bg-brand-800"] {background-color:#1B4332;color:#fff;}
+#view-archive [class*="bg-brand-50"] {background-color:#EDF3EE;}
+#view-archive [class*="border-brand-"] {border-color:#1B433233;}
+#archive-home {display:flex;flex-direction:column;gap:32px;}
+#archive-home[hidden],#archive-folder[hidden] {display:none;}
+#archive-home h1 {font-size:26px;font-weight:700;letter-spacing:-.04em;margin-top:8px;}
+.home-eyebrow,.home-section-title>span,.home-filter-label {font-size:11px;color:#73766F;}
+.home-search-section {padding-bottom:24px;border-bottom:1px solid #E5E4DF;}
+#home-search {width:100%;padding:15px 18px;border:1px solid #DCDDD5;border-radius:8px;background:#fff;font-size:14px;outline-color:#1B4332;}
+.home-filter-label {margin:18px 0 10px;}
+.home-filters {display:flex;flex-wrap:wrap;gap:8px;}
+.home-filters button {padding:7px 12px;border:1px solid #E5E4DF;border-radius:20px;font-size:12px;background:#fff;}
+.home-filters button.active,.home-tree-button.active {background:#1B4332;color:#fff;border-color:#1B4332;}
+.home-tree-button {width:100%;text-align:left;padding:12px;border-radius:8px;font-size:12px;font-weight:700;margin-bottom:8px;}
+.home-section-title {display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px;flex-wrap:wrap;}
+.home-section-title h2 {font-size:15px;font-weight:700;}
+.home-service-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;}
+.home-service {display:flex;align-items:center;gap:12px;padding:22px 16px;background:#fff;border:1px solid #E5E4DF;border-radius:8px;text-align:left;}
+.home-service:hover {border-color:#1B4332;}
+.home-service-number {font-size:11px;color:#8A8E86;align-self:flex-start;}
+.home-service strong {font-size:13px;font-weight:600;flex:1;line-height:1.6;}
+.home-service-count {font-size:20px;font-weight:600;color:#1B4332;white-space:nowrap;}
+.home-service-count small {font-size:10px;color:#8A8E86;margin-left:4px;font-weight:400;}
+.home-table-wrap {overflow-x:auto;background:#fff;border-top:1px solid #DCDDD5;}
+.home-table {width:100%;min-width:650px;text-align:left;font-size:11px;}
+.home-table th {font-weight:500;color:#74786F;padding:12px 10px;border-bottom:1px solid #E5E4DF;white-space:nowrap;}
+.home-table td {padding:16px 10px;border-bottom:1px solid #E5E4DF;color:#62675F;}
+.home-table tr[tabindex] {cursor:pointer;}
+.home-table tr[tabindex]:hover,.home-table tr.selected {background:#EDF3EE;}
+.home-table .home-document-title {font-size:12px;color:#18181B;min-width:170px;}
+.home-table button {color:#1B4332;font-weight:600;white-space:nowrap;}
+.home-empty {text-align:center;padding:36px!important;}
+</style><style>
+.radar-workspace {display:flex;align-items:flex-start;min-width:0;min-height:calc(100vh - 49px);background:#FAF9F6;}
+.radar-main {flex:1;min-width:0;padding:28px;}
+#radar-detail-panel {position:sticky;top:0;width:348px;min-width:348px;max-height:calc(100vh - 49px);min-height:calc(100vh - 49px);background:#fff;border-left:1px solid #E5E4DF;overflow-y:auto;color:#18181B;outline:none;}
+[data-radar-record][aria-pressed="true"] {color:#1B4332;text-decoration:underline;text-underline-offset:4px;}
+@media(max-width:1023px){.radar-workspace{flex-direction:column;}.radar-main{width:100%;padding:20px;}#radar-detail-panel{position:static;width:100%;min-width:0;max-height:none;min-height:240px;border-left:0;border-top:1px solid #E5E4DF;}}
+.radar-detail-top {position:sticky;top:0;background:#fff;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;border-bottom:1px solid #E5E4DF;font-size:11px;color:#74786F;z-index:1;}
+.radar-detail-top button {font-size:12px;color:#1B4332;font-weight:600;padding:6px;}
+.radar-detail-body {padding:26px;}
+.radar-detail-tag{font-size:11px;color:#1B4332;margin-bottom:12px;}
+.radar-detail-body h2{font-size:20px;line-height:1.6;font-weight:700;letter-spacing:-.03em;}
+.radar-detail-body dl{display:grid;grid-template-columns:70px 1fr;gap:9px;font-size:11px;padding:22px 0;border-bottom:1px solid #E5E4DF;}
+.radar-detail-body dt{color:#85887F;}.radar-detail-body dd{margin:0;overflow-wrap:anywhere;}
+.radar-detail-body section{padding:22px 0;border-bottom:1px solid #E5E4DF;}
+.radar-detail-body h3{font-size:12px;font-weight:700;color:#1B4332;margin-bottom:10px;}
+.radar-detail-body p,.radar-detail-body li{font-size:12px;line-height:1.95;white-space:pre-line;overflow-wrap:anywhere;color:#565C53;}
+.radar-detail-body ul{list-style:disc;padding-left:18px;}.radar-detail-body li{margin-bottom:8px;}
+.radar-original{display:block;text-align:center;background:#1B4332;color:#fff;border-radius:7px;padding:12px;font-size:12px;font-weight:600;}
+.radar-source{display:block;font-size:11px;color:#1B4332;margin-top:12px;overflow-wrap:anywhere;}
+.radar-insight{margin-bottom:16px;}.radar-insight strong{font-size:12px;}
+.radar-detail-status{margin-top:20px;font-size:10px!important;color:#85887F!important;}
+</style></head>
+<body class="min-h-screen flex flex-col lg:flex-row antialiased selection:bg-brand-100 selection:text-brand-900">
+
+  <!-- =====================================================================
+       1. 최좌측 슬림 모듈 레일 (90px 고정) — 향후 기능 확장에도 흔들리지 않는 마스터 뼈대
+       ===================================================================== -->
+  <aside
+    class="module-rail bg-white border-b lg:border-b-0 lg:border-r border-slate-200 flex lg:flex-col items-center justify-between px-3 py-2.5 lg:py-5 shrink-0 z-30 lg:sticky lg:top-0 lg:h-screen"
+    aria-label="부서 핵심 업무 모듈"
+  >
+    <!-- 상단 브랜드 엠블럼 & 4개 모듈 스위처 -->
+    <div class="flex lg:flex-col items-center gap-2 lg:gap-5 w-full lg:w-auto">
+      <!-- (주)청마 미니멀 건축 그리드 엠블럼 -->
+      <button
+        type="button"
+        id="btn-brand-reset"
+        class="flex items-center lg:flex-col gap-2 lg:gap-1.5 group focus:outline-none mr-2 lg:mr-0"
+        title="(주)청마 건축환경부 업무지원포털 초기화"
+      >
+        <div class="w-10 h-10 rounded-xl bg-brand-800 text-white flex items-center justify-center shadow-xs group-hover:bg-brand-900 transition-colors">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 10h.01M15 10h.01" />
+          </svg>
+        </div>
+        <span class="text-[11px] font-bold tracking-tight text-slate-800 whitespace-nowrap">(주)청마</span>
+      </button>
+
+      <div class="hidden lg:block w-8 h-px bg-slate-200"></div>
+
+      <!-- 4개 모듈 네비게이션 -->
+      <nav class="flex lg:flex-col items-center gap-1.5 lg:gap-2 overflow-x-auto no-scrollbar" aria-label="모듈 선택">
+        <button
+          type="button"
+          data-module="radar"
+          class="module-btn w-16 lg:w-14 py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-center transition-all border border-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-100"
+        >
+          <span class="text-[10px] font-semibold tracking-wider opacity-75">01</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span class="text-[11px] font-semibold leading-tight">01 법규레이더</span>
+        </button>
+
+        <button
+          type="button"
+          data-module="archive"
+          class="module-btn w-16 lg:w-14 py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-center transition-all border border-brand-800/20 bg-brand-50 text-brand-800 shadow-2xs"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+          </svg>
+          <span class="text-[11px] font-bold leading-tight">02 업무자료실</span>
+        </button>
+
+        <button
+          type="button"
+          data-module="uvalue"
+          class="module-btn w-16 lg:w-14 py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-center transition-all border border-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-100"
+        >
+          <span class="text-[10px] font-semibold tracking-wider opacity-75">03</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+          <span class="text-[11px] font-semibold leading-tight">03 열관류율</span>
+        </button>
+
+        <button
+          type="button"
+          data-module="gseed"
+          class="module-btn w-16 lg:w-14 py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-center transition-all border border-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-100"
+        >
+          <span class="text-[10px] font-semibold tracking-wider opacity-75">04</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span class="text-[11px] font-semibold leading-tight">04 녹색점수</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- 하단 시스템 상태 및 연동 가이드 버튼 -->
+    <div class="hidden lg:flex flex-col items-center gap-2.5">
+      <button
+        type="button"
+        id="btn-open-sync-guide"
+        class="w-14 py-2 px-1 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-slate-900 flex flex-col items-center gap-1 transition-colors"
+        title="PC 폴더·GitHub 연동 구조 안내"
+      >
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2 1 3 3 3h10c2 0 3-1 3-3V7M4 7c0-2 1-3 3-3h10c2 0 3 1 3 3M4 7h16M10 12h4" />
+        </svg>
+        <span class="text-[10px] font-semibold leading-tight">연동가이드</span>
+      </button>
+
+      <div class="text-center leading-tight">
+        <div class="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          <span>로컬 미리보기</span>
+        </div>
+        <div class="text-[9.5px] text-slate-400 mt-0.5">26.12.14</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =====================================================================
+       2. 우측 단일 작업 캔버스 (선택된 모듈에 따라 전체 화면 전환)
+       ===================================================================== -->
+  <div class="flex-1 min-w-0 flex flex-col">
+
+    <!-- 공통 상단 슬림 컨텍스트 바 -->
+    <header class="bg-white border-b border-slate-200 px-5 lg:px-7 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span class="text-xs font-semibold text-slate-400 hidden sm:inline">건축환경부 업무지원포털</span>
+        <span class="text-slate-300 hidden sm:inline">/</span>
+        <span id="header-module-name" class="text-sm font-bold text-slate-900 truncate">02. 통합 업무자료실</span>
+        <span
+          id="data-source-badge"
+          class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600 border border-slate-200"
+        >
+          PC 자료 연결 중
+        </span>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button
+          type="button"
+          id="btn-header-guide"
+          class="lg:hidden px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+        >
+          연동가이드
+        </button>
+        <span class="text-xs text-slate-500 hidden md:inline">최종 기준 동기화: <strong class="font-semibold text-slate-700">2026-12-14</strong></span>
+      </div>
+    </header>
+
+    <!-- ===================================================================
+         [모듈 02] 업무자료실 (기본 활성 화면 — 과거 판본 추적 + 현행 실무 중심)
+         =================================================================== -->
+    <section id="view-archive" class="flex-1 flex flex-col lg:flex-row min-w-0">
+
+      <!-- 좌측 고정 용역 & 단계 폴더 트리 (248px 상시 노출) -->
+      <aside
+        class="service-tree-pane bg-white border-b lg:border-b-0 lg:border-r border-slate-200 flex flex-col shrink-0 lg:sticky lg:top-0 lg:h-[calc(100vh-49px)]"
+        aria-label="13개 전문 용역별 폴더 트리"
+      >
+        <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between">
+          <div>
+            <h2 class="text-xs font-bold text-slate-900 tracking-tight">전문 용역별 자료실</h2>
+            <p class="text-[11px] text-slate-400 mt-0.5">13개 전문 용역 · 상시 고정</p>
+          </div>
+          <button
+            type="button"
+            id="btn-all-services"
+            class="text-[11px] font-semibold text-brand-800 hover:underline"
+          >
+            전체 보기
+          </button>
+        </div>
+
+        <div id="service-tree-container" class="p-2.5 space-y-1 overflow-y-auto flex-1 max-h-64 lg:max-h-none"></div>
+      </aside>
+
+      <!-- 중앙 메인 자료 탐색 영역 -->
+      <main class="flex-1 min-w-0 p-5 lg:p-7 space-y-5">
+<section id="archive-home"></section><div id="archive-folder" class="space-y-5">
+
+        <!-- 제목 & 현재 선택 경로 -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+          <div>
+            <div id="archive-breadcrumb" class="text-xs text-slate-400 font-medium mb-1">
+              업무자료실 / 01_녹색건축인증 (G-SEED) / 전체 자료
+            </div>
+            <div class="flex items-baseline gap-2.5 flex-wrap">
+              <h1 id="archive-heading" class="text-xl lg:text-2xl font-bold text-slate-900 tracking-tight">
+                01_녹색건축인증 (G-SEED)
+              </h1>
+              <span id="archive-count-text" class="text-sm font-semibold text-brand-800">총 0건</span>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="btn-reset-filters"
+            class="hidden self-start sm:self-auto px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-600 transition-colors"
+          >
+            필터 초기화
+          </button>
+        </div>
+
+        <!-- ★ 핵심 기능 1: 판본 · 인허가 시점 타임라인 바 (과거 기준 프로젝트 추적용) -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 lg:p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-slate-800">판본 · 적용기준 타임라인</span>
+              <span class="text-[11px] text-slate-400">예비인증·사업승인 시점 기준 찾기</span>
+            </div>
+            <span id="edition-stat-hint" class="text-[11px] font-medium text-slate-500"></span>
+          </div>
+
+          <!-- 가로 판본 알약 버튼들 -->
+          <div id="edition-pills-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+          <!-- 선택된 판본에 대한 실무 안내 배너 -->
+          <div id="edition-context-banner" class="rounded-xl bg-slate-50 border border-slate-200/80 px-3.5 py-2.5 text-xs text-slate-600 flex items-center justify-between gap-3">
+            <span id="edition-context-text">기준 전체(2013 구기준 ~ 2027 개정안)을 함께 조회합니다. 인허가 시점에 맞는 판본 탭을 눌러 과거 기준 자료만 분리할 수 있습니다.</span>
+          </div>
+        </div>
+
+        <!-- ★ 핵심 기능 2: 통합 검색 & 정밀 필터 바 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 lg:p-4 space-y-3">
+          <div class="flex flex-col md:flex-row gap-2.5">
+            <!-- 검색 입력 -->
+            <div class="relative flex-1">
+              <input
+                type="search"
+                id="archive-search-input"
+                placeholder="자료명, 고시번호(2016-6, 2016-7), 항목(내재탄소, 결로, 1.9 최대부하) 검색..."
+                class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:border-brand-800 focus:ring-2 focus:ring-brand-800/10 transition-all"
+              />
+              <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+              </svg>
+            </div>
+
+            <!-- 건축물 용도 드롭다운 -->
+            <select
+              id="filter-usage"
+              class="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:border-brand-800"
+              aria-label="건축물 용도 선택"
+            >
+              <option value="ALL">용도: 전체</option>
+              <option value="비주거">용도: 비주거</option>
+              <option value="주거">용도: 주거</option>
+              <option value="공동주택">용도: 공동주택</option>
+              <option value="공통">용도: 공통</option>
+            </select>
+
+            <!-- 파일 형식 드롭다운 -->
+            <select
+              id="filter-ext"
+              class="rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-slate-700 focus:outline-none focus:border-brand-800"
+              aria-label="파일 형식 선택"
+            >
+              <option value="ALL">형식: 전체</option>
+              <option value="PDF">PDF 문서</option>
+              <option value="HWP">HWP / HWPX</option>
+              <option value="XLSX">XLSX / XLSM</option>
+            </select>
+          </div>
+
+          <!-- 빠른 상태 토글 칩 -->
+          <div class="flex items-center flex-wrap gap-2 pt-0.5">
+            <button
+              type="button"
+              id="toggle-fav-only"
+              class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+            >
+              ★ 즐겨찾기만
+            </button>
+            <button
+              type="button"
+              id="toggle-verified-only"
+              class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+            >
+              공식배포 근거 확인만
+            </button>
+            <button
+              type="button"
+              id="toggle-web-only"
+              class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+            >
+              웹 바로열기 가능만
+            </button>
+          </div>
+        </div>
+
+        <!-- ★ 핵심 기능 3: 넓은 행 간격의 고시인성 자료 목록 테이블 -->
+        <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse min-w-[660px]">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50/70 text-[11.5px] font-semibold text-slate-500">
+                  <th class="py-3.5 pl-4 pr-2 w-10 text-center">★</th>
+                  <th class="py-3.5 px-3 w-24">구분</th>
+                  <th class="py-3.5 px-3">자료명</th>
+                  <th class="py-3.5 px-3 w-32">판본</th>
+                  <th class="py-3.5 px-3 w-24">용도</th>
+                  <th class="py-3.5 px-3 w-20 text-center">형식</th>
+                  <th class="py-3.5 pl-3 pr-4 w-24 text-right">열기</th>
+                </tr>
+              </thead>
+              <tbody id="archive-tbody" class="divide-y divide-slate-100 text-[13.5px]"></tbody>
+            </table>
+          </div>
+
+          <!-- 페이지네이션 푸터 -->
+          <div class="px-5 py-3.5 border-t border-slate-100 bg-slate-50/40 flex items-center justify-between flex-wrap gap-3 text-xs text-slate-500">
+            <span id="pagination-summary">표시 중 0 - 0 / 총 0건</span>
+            <div id="pagination-controls" class="flex items-center gap-1"></div>
+          </div>
+        </div>
+</div>
+      </main>
+
+      <!-- 우측 고정 문서 상세 & 판본 근거 확인 패널 (348px) -->
+      <aside
+        class="inspector-pane bg-white border-t lg:border-t-0 lg:border-l border-slate-200 p-5 lg:p-6 shrink-0 lg:sticky lg:top-0 lg:h-[calc(100vh-49px)] overflow-y-auto"
+        aria-label="선택 자료 상세 및 근거 확인"
+      >
+        <div id="inspector-content" class="space-y-5"></div>
+      </aside>
+    </section>
+
+    <!-- ===================================================================
+         [모듈 01] 법규 레이더 (기존 cheongma-law-portal 통합 — 동일 에디토리얼 톤)
+         =================================================================== -->
+    <section id="view-radar" class="hidden flex-1 min-w-0">
+<div class="radar-workspace"><main class="radar-main space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+        <div>
+          <span class="text-xs font-semibold text-brand-800 tracking-wide">REGULATION MONITORING</span>
+          <h1 class="text-2xl font-bold text-slate-900 tracking-tight mt-0.5">오늘의 법규 레이더</h1>
+          <p class="text-sm text-slate-500 mt-1">건축환경부 관련 공식 고시·입법예고 수집 현황</p>
+        </div>
+        <span id="radar-status-pill" class="self-start sm:self-auto px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+          수집 정상 · 20/22개 경로 성공
+        </span>
+      </div>
+
+      <!-- 4개 핵심 지표 (과한 컬러 카드 대신 정제된 타이포 중심 카드) -->
+      <div id="radar-kpi-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- 2단 본문: 특이사항/개정동향 + 업무별 업데이트 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h2 class="text-base font-bold text-slate-900">주요 개정 및 입법예고 동향</h2><a href="./radar-classic.html" class="text-xs text-brand-800">전체 수집 자료·기관 현황 ↗</a>
+            <span class="text-xs text-slate-400">수집 스냅샷 기준</span>
+          </div>
+          <div id="radar-highlights-list" class="space-y-3"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <h2 class="text-base font-bold text-slate-900">업무별 업데이트</h2>
+            <span class="text-xs text-slate-400">수집 스냅샷 기준</span>
+          </div>
+          <div id="radar-category-list" class="divide-y divide-slate-100"></div>
+        </div>
+      </div>
+
+      <!-- 하단 주요 일정 -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+          <h2 class="text-base font-bold text-slate-900">의견수렴 및 시행 주요 일정</h2>
+          <span class="text-xs text-slate-400">확인된 일정</span>
+        </div>
+        <div id="radar-schedule-list" class="divide-y divide-slate-100"></div>
+      </div>
+</main><aside id="radar-detail-panel" tabindex="-1" role="region" aria-label="선택 법규 근거 및 상세"><div class="radar-detail-top"><span>선택 법규 · 근거 및 상세</span></div><div class="radar-detail-body"><p>목록에서 개정사항을 선택하면 요약과 관련 정보를 확인할 수 있습니다.</p></div></aside></div>
+    </section>
+
+    <!-- ===================================================================
+         [모듈 03] 열관류율 간이 검토기 (실무 즉시 활용 가능 프로토타입)
+         =================================================================== -->
+    <section id="view-uvalue" class="hidden flex-1 p-5 lg:p-8 max-w-5xl w-full mx-auto space-y-6">
+      <div>
+        <span class="text-xs font-semibold text-brand-800 tracking-wide">ENERGY SAVING DESIGN STANDARD</span>
+        <h1 class="text-2xl font-bold text-slate-900 tracking-tight mt-0.5">부위별 열관류율(U-value) 기준 및 적정성 검토기</h1>
+        <p class="text-sm text-slate-500 mt-1">건축물의 에너지절약설계기준 지역별·부위별 법적 기준치와 설계값을 즉시 대조합니다.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6 space-y-5">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">건축물 용도</label>
+              <select id="uv-usage" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium">
+                <option value="nonres">비주거 (공동주택 외)</option>
+                <option value="res">공동주택 (주거)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">기후 지역 구분</label>
+              <select id="uv-zone" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium">
+                <option value="jungbu1">중부1지역 (강원·경기북부 등)</option>
+                <option value="jungbu2" selected>중부2지역 (서울·인천·경기·충청 등)</option>
+                <option value="nambu">남부지역 (부산·대구·광주·영호남)</option>
+                <option value="jeju">제주도</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">검토 부위 (외기직접)</label>
+              <select id="uv-part" class="w-full rounded-xl border border-slate-200 px-3 py-2.5 text-sm font-medium">
+                <option value="wall">거실의 외벽</option>
+                <option value="roof">최상층 거실의 반자/지붕</option>
+                <option value="floor">최하층 거실의 바닥</option>
+                <option value="window">창 및 문</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100">
+            <label for="uv-design-input" class="block text-xs font-bold text-slate-700 mb-1.5">
+              설계 열관류율 입력 (W/㎡·K)
+            </label>
+            <div class="flex items-center gap-3">
+              <input
+                type="number"
+                id="uv-design-input"
+                step="0.001"
+                value="0.210"
+                class="w-48 rounded-xl border border-slate-200 px-4 py-2.5 text-base font-bold text-slate-900 focus:outline-none focus:border-brand-800"
+              />
+              <span class="text-xs text-slate-500">예: 외벽 0.210 / 창호 1.300</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="text-xs font-bold text-slate-400">판정 결과</div>
+            <div id="uv-result-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              적합 (법적 기준 충족)
+            </div>
+            <div class="pt-2 space-y-2 text-sm">
+              <div class="flex justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-500">법적 기준치</span>
+                <strong id="uv-limit-val" class="font-bold text-slate-900">0.240 W/㎡·K</strong>
+              </div>
+              <div class="flex justify-between py-1.5 border-b border-slate-100">
+                <span class="text-slate-500">설계 입력값</span>
+                <strong id="uv-user-val" class="font-bold text-brand-800">0.210 W/㎡·K</strong>
+              </div>
+              <div class="flex justify-between py-1.5">
+                <span class="text-slate-500">기준 대비 비율</span>
+                <strong id="uv-ratio-val" class="font-bold text-slate-900">87.5%</strong>
+              </div>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            * 외기직접 면하는 부위 기준이며, G-SEED 1.9 최대부하 항목 검토 시에는 강화 조건별 수치를 함께 확인하십시오.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         [모듈 04] 녹색건축 점수 검토 시뮬레이터 (실무 즉시 활용 가능 프로토타입)
+         =================================================================== -->
+    <section id="view-gseed" class="hidden flex-1 p-5 lg:p-8 max-w-5xl w-full mx-auto space-y-6">
+      <div>
+        <span class="text-xs font-semibold text-brand-800 tracking-wide">G-SEED SCORE SIMULATOR</span>
+        <h1 class="text-2xl font-bold text-slate-900 tracking-tight mt-0.5">녹색건축인증(G-SEED) 가중치 점수 및 등급 검토</h1>
+        <p class="text-sm text-slate-500 mt-1">전문분야별 취득 점수를 입력하면 가중치 합산 총점과 예상 인증등급(최우수~일반)을 즉시 계산합니다.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 p-6">
+          <div id="gseed-sliders-container" class="space-y-4"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-4">
+            <div class="text-xs font-bold text-slate-400">가중치 합산 결과</div>
+            <div>
+              <div id="gseed-total-score" class="text-4xl font-bold text-slate-900">74.5<span class="text-base font-medium text-slate-400 ml-1">점</span></div>
+              <div id="gseed-grade-pill" class="inline-flex items-center mt-2 px-3 py-1 rounded-full text-xs font-bold bg-brand-50 text-brand-800 border border-brand-800/20">
+                예시 점수 합계 · 인증등급 미판정
+              </div>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 space-y-1.5 text-xs text-slate-600">
+              <div class="flex justify-between"><span>최우수 (그린1등급)</span><strong>74점 이상</strong></div>
+              <div class="flex justify-between"><span>우수 (그린2등급)</span><strong>66점 이상</strong></div>
+              <div class="flex justify-between"><span>우량 (그린3등급)</span><strong>58점 이상</strong></div>
+              <div class="flex justify-between"><span>일반 (그린4등급)</span><strong>50점 이상</strong></div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="btn-gseed-reset"
+            class="w-full py-2.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700"
+          >
+            기본 목표점수로 초기화
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- =====================================================================
+       PC 폴더 · GitHub 연동 구조 안내 모달 (GPT 작업 지시용 설계 포함)
+       ===================================================================== -->
+  <div
+    id="sync-guide-modal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/40 backdrop-blur-[1px]"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-white w-full max-w-2xl rounded-2xl border border-slate-200 shadow-xl overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">내 PC 자료실 · GitHub 통합 운영 구조</h3>
+        <button type="button" id="btn-close-guide-x" class="text-slate-400 hover:text-slate-700 text-lg font-bold px-1">✕</button>
+      </div>
+      <div class="p-6 space-y-4 text-xs sm:text-sm text-slate-700 leading-relaxed max-h-[75vh] overflow-y-auto">
+        <p>
+          이 마스터 화면은 <strong>외부 JSON 파일 분리 구조</strong>로 설계되어 있어, 향후 GPT에게 GitHub 저장소 연결만 맡기면 기존 <code>법규 레이더</code> 자동 수집기와 충돌 없이 운영됩니다.
+        </p>
+        <pre class="rounded-xl bg-slate-900 text-slate-100 p-4 text-xs overflow-x-auto leading-relaxed">cheongma-law-portal/
+├── index.html              ◀ 현재 마스터 포털 화면
+├── data/
+│   ├── radar.json          ◀ [자동] 매일 법규 레이더 수집기가 갱신
+│   └── archive.json        ◀ [자동생성] PC 폴더 스캔 결과 (2,685건)
+└── archive-files/          ◀ GitHub에 올릴 공개·소용량(95MB 이하) 원본</pre>
+        <ul class="list-disc list-inside space-y-1.5 text-xs text-slate-600">
+          <li><strong>과거 판본 보존:</strong> <code>2013 구기준</code>, <code>2016-2~8</code>, <code>2027 개정안</code>이 모두 <code>edition</code> 필드로 분리되어 인허가 시점별로 즉시 조회됩니다.</li>
+          <li><strong>보안·대용량 자동 차단:</strong> 파일명에 <code>[대외비]</code>가 있거나 95MB를 초과하면 공개 묶음 생성 단계에서 제외하고 <code>사내PC 전용</code> 배지만 표시합니다.</li>
+        </ul>
+      </div>
+      <div class="px-6 py-3.5 border-t border-slate-100 bg-slate-50 flex justify-end">
+        <button type="button" id="btn-close-guide-ok" class="px-4 py-2 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-xs font-bold">
+          확인
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 토스트 알림 -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden">
+    <div class="bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg flex items-center gap-2">
+      <span class="text-emerald-400 font-bold">✓</span>
+      <span id="toast-msg"></span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * [데이터 아키텍처 정의 — GPT에 GitHub 연동 지시 시 그대로 사용 가능한 스키마]
+     * - 배포 환경에서는 ./data/archive.json 및 ./data/radar.json 을 자동으로 fetch 합니다.
+     * - 로컬/미리보기 환경에서는 아래 DEFAULT_ARCHIVE_DB / DEFAULT_RADAR_DB 가 자동 동작합니다.
+     * =========================================================================
+     */
+
+    const SERVICES = [{"id": "01_녹색건축인증", "label": "녹색건축인증 (G-SEED)", "totalHint": 788}, {"id": "03_건물에너지효율등급 및 제로에너지 인증", "label": "제로에너지·에너지효율등급", "totalHint": 412}, {"id": "04_건축물 에너지절약계획서", "label": "에너지절약계획서", "totalHint": 255}, {"id": "05_건축물 에너지소비총량제(ECO2-OD)", "label": "에너지소비총량제 (ECO2-OD)", "totalHint": 8}, {"id": "06_서울시 에너지소비총량제(BESS)", "label": "서울시 에너지소비총량제 (BESS)", "totalHint": 7}, {"id": "07_친환경주택(그린홈)", "label": "친환경주택", "totalHint": 277}, {"id": "08_장수명주택건설인증", "label": "장수명주택", "totalHint": 58}, {"id": "09_결로방지를 위한 설계기준", "label": "결로방지 설계기준", "totalHint": 34}, {"id": "10_건강친화형주택", "label": "건강친화형주택", "totalHint": 99}, {"id": "11_범죄예방환경설계(CPTED)", "label": "범죄예방환경설계 (CPTED)", "totalHint": 44}, {"id": "12_장애물없는생활환경인증(BF)", "label": "장애물없는 생활환경 인증 (BF)", "totalHint": 148}, {"id": "13_지능형건축물인증", "label": "지능형건축물인증", "totalHint": 195}];
+
+    SERVICES.splice(1,0,{id:'02_친환경건축물인증',label:'친환경건축물인증',totalHint:0});
+    const SUB_CATEGORIES = ['법규·인증기준', '해설서', '질의회신', '서식·계산도구'];
+
+    const EDITIONS = [{"id": "ALL", "label": "기준 전체", "desc": "선택한 분류의 자료를 표시합니다."}, {"id": "판본 미정", "label": "판본 미정", "desc": "자료에 명시된 기준입니다. 프로젝트 적용 여부는 별도 확인이 필요합니다."}, {"id": "G-SEED 2016-8", "label": "2016-8", "desc": "자료에 명시된 기준입니다. 프로젝트 적용 여부는 별도 확인이 필요합니다."}, {"id": "G-SEED 2016-7", "label": "2016-7", "desc": "자료에 명시된 기준입니다. 프로젝트 적용 여부는 별도 확인이 필요합니다."}, {"id": "G-SEED 2016-6", "label": "2016-6", "desc": "자료에 명시된 기준입니다. 프로젝트 적용 여부는 별도 확인이 필요합니다."}, {"id": "G-SEED 2016-5", "label": "2016-5", "desc": "자료에 명시된 기준입니다. 프로젝트 적용 여부는 별도 확인이 필요합니다."}, {"id": "G-SEED 2016-4", "label": "2016-4", "desc": "자료에 명시된 기준입니다. 프로젝트 적용 여부는 별도 확인이 필요합니다."}, {"id": "G-SEED 2016-3", "label": "2016-3", "desc": "자료에 명시된 기준입니다. 프로젝트 적용 여부는 별도 확인이 필요합니다."}, {"id": "G-SEED 2016-2", "label": "2016-2", "desc": "자료에 명시된 기준입니다. 프로젝트 적용 여부는 별도 확인이 필요합니다."}, {"id": "G-SEED 2016", "label": "2016", "desc": "자료에 명시된 기준입니다. 프로젝트 적용 여부는 별도 확인이 필요합니다."}, {"id": "2015 운영규정 보관본", "label": "2015 운영규정 보관본", "desc": "자료에 명시된 기준입니다. 프로젝트 적용 여부는 별도 확인이 필요합니다."}, {"id": "2013 구기준", "label": "2013 구기준", "desc": "자료에 명시된 기준입니다. 프로젝트 적용 여부는 별도 확인이 필요합니다."}];
+
+    /**
+     * 대표 자료 DB (48건 — 13개 전문 용역 × 과거/현행 판본 × 공개/대외비 포함)
+     * 실제 운영 시 ./data/archive.json 으로 자동 대체됩니다.
+     */
+    const DEFAULT_ARCHIVE_DB = [];
+
+    /**
+     * 법규 레이더 기본 데이터 (실제 운영 시 ./data/radar.json 을 불러옴)
+     */
+    const DEFAULT_RADAR_DB = {statusText:"수집자료 연결 중",kpis:[],highlights:[],categoryUpdates:[],schedules:[]};
+
+    // =========================================================================
+    // 애플리케이션 상태 관리
+    // =========================================================================
+    const state = {
+      activeModule: ['127.0.0.1','localhost'].includes(location.hostname) ? 'archive' : 'radar', // 'radar' | 'archive' | 'uvalue' | 'gseed'
+      archiveDB: [...DEFAULT_ARCHIVE_DB],
+      radarDB: { ...DEFAULT_RADAR_DB },
+      archiveHome: true, homeQuery: '', homeEdition: 'ALL', homePage: 1,
+      selectedServiceId: '01_녹색건축인증', // 'ALL' 또는 서비스 ID
+      expandedServiceId: '',
+      selectedSubCategory: '법규·인증기준',
+      selectedEdition: 'ALL',
+      searchQuery: '',
+      filterUsage: 'ALL',
+      filterExt: 'ALL',
+      onlyFav: false,
+      onlyVerified: false,
+      onlyWebOpen: false,
+      selectedDocId: null,
+      currentPage: 1,
+      pageSize: 10,
+      favorites: new Set(DEFAULT_ARCHIVE_DB.filter((d) => d.fav).map((d) => d.id)),
+    };
+
+    // =========================================================================
+    // 외부 JSON 로더 (GitHub Pages 배포 시 ./data/archive.json 자동 연동)
+    // =========================================================================
+function normalizeArchiveRow(r, localMode) {
+  const fileName = r.original || r.fileName || '';
+  const bytes = Number(r.size_bytes);
+  const restricted = r.access === 'PC_ONLY' || /대외비/.test(fileName + (r.title || '')) || (Number.isFinite(bytes) && bytes > 95 * 1024 * 1024);
+  const raw = typeof r.url === 'string' ? r.url : '';
+  const publicPath = /^\.\/archive-files\/[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9]+)?$/.test(raw);
+  const localPath = localMode && /^\.\/local-files\/[a-f0-9]{24}$/.test(raw);
+  return {...r, serviceId:r.service, fileName, isConfidential:restricted,
+    url:restricted ? '' : ((publicPath || localPath) ? raw : ''),
+    verified:r.status === '공식배포 근거 확인', officialUrl:/^https?:\/\//.test(r.source || '') ? r.source : '', fav:false};
+}
+async function loadPortalData(){const badge=document.getElementById('data-source-badge');try{const res=await fetch('./data/archive.json',{cache:'no-store'});if(!res.ok)throw Error('목록 연결 실패');const json=await res.json();const rows=Array.isArray(json)?json:json.rows||[];state.archiveDB=rows.map(r=>normalizeArchiveRow(r,json.mode==='local-only' && ['127.0.0.1','localhost'].includes(location.hostname)));state.selectedDocId=null;badge.textContent=(json.mode==='local-only'?'PC 연결 자료 ':'공개 자료 ')+rows.length.toLocaleString()+'건'}catch(e){state.archiveDB=[];badge.textContent='자료 연결 대기'}try{const res=await fetch('./data/radar.json',{cache:'no-store'});const d=await res.json();const count={};for(const r of d.records)for(const c of r.work_categories||[r.group])count[c]=(count[c]||0)+1;state.radarDB={records:d.records,statusText:'공식 수집 스냅샷 '+d.generated_at,kpis:[{label:'대상 사이트',value:d.summary.target_sites,sub:'등록 대상'},{label:'수집 성공 경로',value:d.source_success+'/'+d.source_active,sub:'정상 수집 기관 비율'},{label:'업무 관련 게시물',value:d.records.length,sub:'목록 기반 수집 자료'},{label:'지역 검색 확인',value:d.summary.city_query_last_success+'/'+d.summary.city_query_total,sub:'마지막 점검 기준'}],highlights:d.records.slice(0,5).map(r=>({key:r.key,tag:r.group,agency:r.source,date:r.date,title:r.title,url:r.url,summary:r.description||'원문 확인 전'})),categoryUpdates:Object.entries(count).map(([name,n])=>({name,count:n+'건',date:''})),schedules:[]}}catch(e){state.radarDB=DEFAULT_RADAR_DB}}
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const txt = document.getElementById('toast-msg');
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2300);
+    }
+
+    // =========================================================================
+    // 모듈 전환 로직 (01 법규레이더 / 02 업무자료실 / 03 열관류율 / 04 녹색점수)
+    // =========================================================================
+    function switchModule(moduleKey) {
+      state.activeModule = moduleKey;
+      const titles = {
+        radar: '01. 법규 레이더 모니터링',
+        archive: '02. 통합 업무자료실',
+        uvalue: '03. 열관류율 기준 검토기',
+        gseed: '04. 녹색건축 점수 시뮬레이터',
+      };
+      document.getElementById('header-module-name').textContent = titles[moduleKey] || '';
+
+      ['radar', 'archive', 'uvalue', 'gseed'].forEach((key) => {
+        const viewEl = document.getElementById(`view-${key}`);
+        if (viewEl) {
+          viewEl.classList.toggle('hidden', key !== moduleKey);
+        }
+      });
+
+      document.querySelectorAll('.module-btn').forEach((btn) => {
+        const isAct = btn.dataset.module === moduleKey;
+        btn.className = isAct
+          ? 'module-btn w-16 lg:w-14 py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-center transition-all border border-brand-800/20 bg-brand-50 text-brand-800 font-bold shadow-2xs'
+          : 'module-btn w-16 lg:w-14 py-2 px-1 rounded-xl flex flex-col items-center justify-center gap-1 text-center transition-all border border-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-100';
+      });
+    }
+
+    // =========================================================================
+    // [모듈 02] 업무자료실 렌더링 함수들
+    // =========================================================================
+    function getFilteredDocs() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return state.archiveDB.filter((doc) => {
+        if (state.selectedServiceId !== 'ALL' && doc.serviceId !== state.selectedServiceId) return false;
+        if (state.selectedSubCategory !== '전체 자료' && doc.category !== state.selectedSubCategory) return false;
+        if (state.selectedEdition !== 'ALL' && doc.edition !== state.selectedEdition) return false;
+        if (state.filterUsage !== 'ALL' && doc.usage !== state.filterUsage) return false;
+        if (state.filterExt !== 'ALL' && doc.ext !== state.filterExt) return false;
+        if (state.onlyFav && !state.favorites.has(doc.id)) return false;
+        if (state.onlyVerified && !doc.verified) return false;
+        if (state.onlyWebOpen && (doc.isConfidential || !doc.url)) return false;
+
+        if (q) {
+          const hay = `${doc.title} ${doc.fileName} ${doc.edition} ${doc.category} ${doc.usage} ${doc.basis}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderServiceTree() {
+      const container = document.getElementById('service-tree-container');
+      container.innerHTML = '';
+      const home = document.createElement('button');
+      home.type='button'; home.textContent='00. 자료실 홈';
+      home.className='home-tree-button'+(state.archiveHome?' active':'');
+      home.onclick=()=>{state.archiveHome=true;state.selectedDocId=null;renderArchiveAll();};
+      container.appendChild(home);
+
+      SERVICES.forEach((svc) => {
+        const isSelected = !state.archiveHome && state.selectedServiceId === svc.id;
+        const isExpanded = state.expandedServiceId === svc.id;
+        const sampleCount = state.archiveDB.filter((d) => d.serviceId === svc.id).length;
+        const displayCount = sampleCount;
+
+        const wrap = document.createElement('div');
+        wrap.className = 'rounded-xl';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl text-left text-xs transition-colors ${
+          isSelected
+            ? 'bg-brand-800 text-white font-bold'
+            : 'text-slate-700 hover:bg-slate-100 font-medium'
+        }`;
+        btn.innerHTML = `
+          <span class="truncate">${esc(svc.id.slice(0,2))}. ${esc(svc.label)}</span>
+          <span class="text-[11px] shrink-0 ${isSelected ? 'text-brand-100' : 'text-slate-400'}">${displayCount}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          state.archiveHome=false; state.selectedDocId=null;
+          state.selectedServiceId = svc.id;
+          state.expandedServiceId = isExpanded && isSelected ? '' : svc.id;
+          state.selectedSubCategory = '법규·인증기준';
+          state.currentPage = 1;
+          renderArchiveAll();
+        });
+
+        wrap.appendChild(btn);
+
+        if (isExpanded) {
+          const subList = document.createElement('div');
+          subList.className = 'mt-1 ml-3 pl-2.5 border-l border-slate-200 space-y-0.5 py-1';
+          SUB_CATEGORIES.forEach((sub) => {
+            const subActive = isSelected && state.selectedSubCategory === sub;
+            const subBtn = document.createElement('button');
+            subBtn.type = 'button';
+            subBtn.className = `w-full text-left px-2.5 py-1.5 rounded-lg text-[11.5px] transition-colors ${
+              subActive
+                ? 'bg-brand-50 text-brand-800 font-bold'
+                : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
+            }`;
+            subBtn.textContent = sub;
+            subBtn.addEventListener('click', () => {
+              state.archiveHome=false; state.selectedDocId=null;
+          state.selectedServiceId = svc.id;
+              state.selectedSubCategory = sub;
+              state.currentPage = 1;
+              renderArchiveAll();
+            });
+            subList.appendChild(subBtn);
+          });
+          wrap.appendChild(subList);
+        }
+
+        container.appendChild(wrap);
+      });
+    }
+
+    function renderEditionBar() {
+      const bar = document.getElementById('edition-pills-bar');
+      const bannerText = document.getElementById('edition-context-text');
+      const statHint = document.getElementById('edition-stat-hint');
+      bar.innerHTML = '';
+
+      EDITIONS.forEach((ed) => {
+        const count = ed.id === 'ALL'
+          ? state.archiveDB.length
+          : state.archiveDB.filter((d) => d.edition === ed.id).length;
+
+        const isActive = state.selectedEdition === ed.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isActive
+          ? 'px-3 py-1.5 rounded-full text-xs font-bold bg-brand-800 text-white shrink-0 transition-colors'
+          : 'px-3 py-1.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 hover:bg-slate-200/80 shrink-0 transition-colors';
+        btn.textContent = `${ed.label} (${count})`;
+
+        btn.addEventListener('click', () => {
+          state.selectedEdition = ed.id;
+          state.currentPage = 1;
+          renderArchiveAll();
+        });
+
+        bar.appendChild(btn);
+      });
+
+      const currentEdObj = EDITIONS.find((e) => e.id === state.selectedEdition) || EDITIONS[0];
+      bannerText.textContent = currentEdObj.desc;
+      statHint.textContent = state.selectedEdition === 'ALL' ? '기준 전체 통합 조회' : `선택 판본: ${currentEdObj.label}`;
+    }
+
+    function renderArchiveTableAndInspector() {
+      if(state.archiveHome){renderArchiveHome();return;}
+      const filtered = getFilteredDocs();
+      const total = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(total / state.pageSize));
+      if (state.currentPage > totalPages) state.currentPage = totalPages;
+
+      const startIdx = (state.currentPage - 1) * state.pageSize;
+      const pageItems = filtered.slice(startIdx, startIdx + state.pageSize);
+
+      // 상단 제목 및 브레드크럼 업데이트
+      const svcObj = SERVICES.find((s) => s.id === state.selectedServiceId);
+      const svcTitle = svcObj ? svcObj.label : '전체 전문 용역 통합 자료실';
+      document.getElementById('archive-breadcrumb').textContent = `업무자료실 / ${svcTitle} / ${state.selectedSubCategory}`;
+      document.getElementById('archive-heading').textContent = svcTitle;
+      document.getElementById('archive-count-text').textContent = `검색 결과 ${total}건`;
+
+      const hasAnyFilter =
+        state.selectedEdition !== 'ALL' ||
+        state.filterUsage !== 'ALL' ||
+        state.filterExt !== 'ALL' ||
+        state.searchQuery.trim() !== '' ||
+        state.onlyFav ||
+        state.onlyVerified ||
+        state.onlyWebOpen;
+      document.getElementById('btn-reset-filters').classList.toggle('hidden', !hasAnyFilter);
+
+      // 토글 칩 스타일 반영
+      const setChipStyle = (id, active) => {
+        const el = document.getElementById(id);
+        el.className = active
+          ? 'px-3 py-1.5 rounded-lg border border-brand-800 bg-brand-50 text-xs font-bold text-brand-800 transition-colors'
+          : 'px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-colors';
+      };
+      setChipStyle('toggle-fav-only', state.onlyFav);
+      setChipStyle('toggle-verified-only', state.onlyVerified);
+      setChipStyle('toggle-web-only', state.onlyWebOpen);
+
+      // 테이블 본문 렌더링
+      const tbody = document.getElementById('archive-tbody');
+      tbody.innerHTML = '';
+
+      if (pageItems.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-14 px-6 text-center text-sm text-slate-400">
+              선택한 판본·필터 조건에 해당하는 자료가 없습니다. 상단 판본 탭이나 필터를 초기화해 보세요.
+            </td>
+          </tr>
+        `;
+      } else {
+        // 선택된 문서가 현재 필터 결과에 없으면 첫 번째 문서 자동 선택
+        if (!filtered.some((d) => d.id === state.selectedDocId)) {
+          state.selectedDocId = pageItems[0].id;
+        }
+
+        pageItems.forEach((doc) => {
+          const isSelected = doc.id === state.selectedDocId;
+          const isFav = state.favorites.has(doc.id);
+
+          const tr = document.createElement('tr');
+          tr.className = isSelected
+            ? 'bg-brand-50/70 cursor-pointer transition-colors'
+            : 'hover:bg-slate-50/90 cursor-pointer transition-colors';
+
+          const isLegacy = doc.edition.includes('2016-') || doc.edition.includes('2013');
+          const editionPillClass = doc.edition.includes('2027')
+            ? 'bg-amber-50 text-amber-800 border-amber-200'
+            : isLegacy
+              ? 'bg-slate-100 text-slate-600 border-slate-200'
+              : 'bg-brand-50 text-brand-800 border-brand-800/20';
+
+          tr.innerHTML = `
+            <td class="py-4 pl-4 pr-2 text-center">
+              <button type="button" class="fav-btn text-base leading-none ${isFav ? 'text-amber-500' : 'text-slate-300 hover:text-slate-500'}" title="즐겨찾기 토글">
+                ${isFav ? '★' : '☆'}
+              </button>
+            </td>
+            <td class="py-4 px-3 text-xs font-semibold text-slate-500 whitespace-nowrap">${esc(doc.category)}</td>
+            <td class="py-4 px-3">
+              <div class="font-semibold text-slate-900 leading-snug">${esc(doc.title)}</div>
+              <div class="text-[11px] text-slate-400 mt-0.5 flex items-center gap-2 flex-wrap">
+                <span>${esc(doc.fileName)}</span>
+                ${doc.isConfidential ? '<span class="text-rose-600 font-semibold">• 사내PC 전용</span>' : ''}
+              </div>
+            </td>
+            <td class="py-4 px-3 whitespace-nowrap">
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border ${editionPillClass}">
+                ${esc(doc.edition)}
+              </span>
+            </td>
+            <td class="py-4 px-3 text-xs text-slate-600 whitespace-nowrap">${esc(doc.usage)}</td>
+            <td class="py-4 px-3 text-center whitespace-nowrap">
+              <span class="text-[11px] font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded">${esc(doc.ext)}</span>
+            </td>
+            <td class="py-4 pl-3 pr-4 text-right whitespace-nowrap">
+              ${
+                (doc.isConfidential || !doc.url)
+                  ? `<span class="text-[11px] font-semibold text-slate-400">${doc.isConfidential ? '사내PC 전용' : '공개 연결 미정'}</span>`
+                  : `<button type="button" class="open-doc-btn text-xs font-bold text-brand-800 hover:underline">열기 ↗</button>`
+              }
+            </td>
+          `;
+
+          tr.addEventListener('click', () => {
+            state.selectedDocId = doc.id;
+            renderArchiveTableAndInspector();
+          });
+
+          tr.querySelector('.fav-btn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (state.favorites.has(doc.id)) {
+              state.favorites.delete(doc.id);
+              showToast('즐겨찾기에서 해제했습니다.');
+            } else {
+              state.favorites.add(doc.id);
+              showToast('즐겨찾기에 등록했습니다.');
+            }
+            renderArchiveTableAndInspector();
+          });
+
+          const openBtn = tr.querySelector('.open-doc-btn');
+          if (openBtn) {
+            openBtn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              state.selectedDocId = doc.id;
+              renderArchiveTableAndInspector();
+              if(doc.url&&!doc.isConfidential)window.open(doc.url,'_blank','noopener');
+            });
+          }
+
+          tbody.appendChild(tr);
+        });
+      }
+
+      // 페이지네이션 요약 및 버튼
+      const fromNum = total === 0 ? 0 : startIdx + 1;
+      const toNum = Math.min(total, startIdx + state.pageSize);
+      document.getElementById('pagination-summary').textContent = `표시 중 ${fromNum} - ${toNum} / 총 ${total}건`;
+
+      const pagControls = document.getElementById('pagination-controls');
+      pagControls.innerHTML = '';
+      for (let p = 1; p <= totalPages; p++) {
+        const pBtn = document.createElement('button');
+        pBtn.type = 'button';
+        pBtn.className = p === state.currentPage
+          ? 'w-7 h-7 rounded-lg bg-brand-800 text-white font-bold text-xs'
+          : 'w-7 h-7 rounded-lg hover:bg-slate-200/70 text-slate-600 font-medium text-xs';
+        pBtn.textContent = String(p);
+        pBtn.addEventListener('click', () => {
+          state.currentPage = p;
+          renderArchiveTableAndInspector();
+        });
+        pagControls.appendChild(pBtn);
+      }
+
+      renderInspector();
+    }
+
+    function renderInspector() {
+      const box = document.getElementById('inspector-content');
+      const doc = state.archiveDB.find((d) => d.id === state.selectedDocId) ;
+      if (!doc) {
+        box.innerHTML = '<p class="text-xs text-slate-400">선택된 자료가 없습니다.</p>';
+        return;
+      }
+
+      const svcObj = SERVICES.find((s) => s.id === doc.serviceId);
+      const svcName = svcObj ? svcObj.label : doc.serviceId;
+
+      box.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-400 tracking-wide">문서 상세 및 근거 확인</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold ${
+            doc.verified
+              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+              : 'bg-slate-100 text-slate-600 border border-slate-200'
+          }">
+            ${esc(doc.status || '확인 미정')}
+          </span>
+        </div>
+
+        <div class="space-y-2">
+          <div class="inline-flex items-center gap-1.5 text-xs font-bold text-brand-800">
+            <span>${esc(doc.edition)}</span>
+            <span>·</span>
+            <span>${esc(doc.category)}</span>
+          </div>
+          <h3 class="text-base font-bold text-slate-900 leading-snug">${esc(doc.title)}</h3>
+          <p class="text-xs text-slate-400 break-all">${esc(doc.fileName)}</p>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5 text-xs">
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-500 shrink-0">소속 용역</span>
+            <strong class="font-semibold text-slate-800 text-right">${esc(svcName)}</strong>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-500 shrink-0">적용 용도</span>
+            <strong class="font-semibold text-slate-800">${esc(doc.usage)}</strong>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-500 shrink-0">파일 형식</span>
+            <strong class="font-semibold text-slate-800">${esc(doc.ext)}</strong>
+          </div>
+          <div class="pt-2 border-t border-slate-200/80 space-y-1">
+            <span class="text-slate-500 block">판본 및 출처 근거</span>
+            <p class="text-slate-700 font-medium leading-relaxed">${esc(doc.basis)}</p>
+          </div>
+        </div>
+
+        <div class="space-y-2">
+          <span class="text-[11px] font-bold text-slate-500 block">연결 경로 (GitHub 상대경로 방식)</span>
+          <div class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-[11px] font-mono text-slate-600 break-all">
+            ${doc.isConfidential ? '사내PC 전용 보관 (외부 업로드 제외)' : esc(doc.url)}
+          </div>
+        </div>
+
+        <div class="space-y-2 pt-1">
+          ${
+            (doc.isConfidential || !doc.url)
+              ? `<div class="w-full py-2.5 px-4 rounded-xl bg-slate-100 text-slate-500 text-xs font-bold text-center">
+                   ${doc.isConfidential ? '사내PC 전용 · 회사 PC에서 확인' : '공개 파일 연결 미정'}
+                 </div>`
+              : `<a
+                   href="${esc(doc.url)}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   id="btn-inspector-open"
+                   class="block w-full py-2.5 px-4 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-xs font-bold text-center transition-colors"
+                 >
+                   문서 바로 열기 (${esc(doc.ext)}) ↗
+                 </a>`
+          }
+
+          <div class="grid grid-cols-2 gap-2">
+            <a
+              href="${esc(doc.officialUrl || '#')}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 text-center transition-colors"
+            >
+              ${doc.officialUrl ? '공식 출처 ↗' : '공식 출처 미정'}
+            </a>
+            <button
+              type="button"
+              id="btn-copy-path"
+              class="py-2 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition-colors"
+            >
+              경로·파일명 복사
+            </button>
+          </div>
+        </div>
+      `;
+
+      const copyBtn = document.getElementById('btn-copy-path');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const textToCopy = doc.isConfidential ? doc.fileName : `${doc.title} (${doc.url})`;
+          const ta = document.createElement('textarea');
+          ta.value = textToCopy;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast('문서 경로 및 파일명을 복사했습니다.');
+        });
+      }
+    }
+
+
+    const HOME_EDITIONS=[['ALL','전체 판본'],['DRAFT','2027 개정안'],['CURRENT','현행 2016-8'],['PAST','과거 판본 2013~2016-7']];
+    function matchesHomeEdition(doc, filter){
+      const e=doc.edition||'';
+      if(filter==='ALL') return true;
+      if(filter==='DRAFT') return /2027/.test(e);
+      if(filter==='CURRENT') return /(?:^|\s)2016-8(?:$|\s)/.test(e);
+      return /(?:^|\s)(?:2013(?:-\d+)?|2014(?:-\d+)?|2015(?:-\d+)?|2016(?:-[1-7])?)(?:$|\s)/.test(e);
+    }
+    function getHomeDocs(){
+      const q=state.homeQuery.trim().toLowerCase();
+      return state.archiveDB.filter(d=>matchesHomeEdition(d,state.homeEdition)&&(!q||[d.title,d.fileName,d.edition,d.category,d.usage,d.basis,SERVICES.find(s=>s.id===d.serviceId)?.label].join(' ').toLowerCase().includes(q)));
+    }
+    function getRecentDocs(docs){
+      const stamp=d=>Date.parse(d.updated_at||d.added_at||d.date||'')||0;
+      return [...docs].filter(d=>stamp(d)>0).sort((a,b)=>stamp(b)-stamp(a)||String(a.id).localeCompare(String(b.id))).slice(0,10);
+    }
+    function openHomeService(id){
+      state.archiveHome=false;state.selectedServiceId=id;state.expandedServiceId=id;
+      state.selectedSubCategory='법규·인증기준';state.selectedEdition='ALL';state.searchQuery='';state.filterUsage='ALL';state.filterExt='ALL';
+      state.onlyFav=false;state.onlyVerified=false;state.onlyWebOpen=false;state.currentPage=1;state.selectedDocId=null;
+      document.getElementById('archive-search-input').value='';document.getElementById('filter-usage').value='ALL';document.getElementById('filter-ext').value='ALL';
+      renderArchiveAll();
+    }
+    function renderArchiveHome(){
+      const box=document.getElementById('archive-home');
+      if(!document.getElementById('home-search')){
+        box.innerHTML=`<header><div class="home-eyebrow">업무자료실 / HOME</div><h1>자료실 홈</h1></header>
+        <section class="home-search-section" aria-label="통합 검색 및 판본 필터"><input id="home-search" type="search" placeholder="전체 자료에서 자료명, 용역명, 기준 검색" aria-label="전체 자료 통합 검색"><div class="home-filter-label">적용 기준·판본 빠른 필터</div><div id="home-editions" class="home-filters"></div></section>
+        <section><div class="home-section-title"><h2>전문 용역별 자료실</h2><span id="home-count"></span></div><div id="home-services" class="home-service-grid"></div></section>
+        <section><div class="home-section-title"><h2 id="home-results-heading">최근 업데이트 자료</h2><span id="home-results-caption">자료에 기록된 추가·개정일 순 · 최대 10건</span></div><div class="home-table-wrap"><table class="home-table"><thead><tr><th>분류</th><th>용역명</th><th>자료명</th><th>적용 판본</th><th>형식</th><th>열기</th></tr></thead><tbody id="home-recent"></tbody></table></div><div id="home-pagination" class="home-section-title" style="margin-top:14px"></div></section>`;
+        document.getElementById('home-search').value=state.homeQuery;
+        document.getElementById('home-search').oninput=e=>{state.homeQuery=e.target.value;state.homePage=1;state.selectedDocId=null;renderArchiveHome();};
+      }
+      const docs=getHomeDocs();
+      document.getElementById('home-count').textContent=`13개 용역 · ${docs.length.toLocaleString()}건`;
+      const pills=document.getElementById('home-editions');pills.innerHTML='';
+      for(const [id,label] of HOME_EDITIONS){const btn=document.createElement('button');btn.type='button';btn.textContent=label;btn.className=state.homeEdition===id?'active':'';btn.setAttribute('aria-pressed',String(state.homeEdition===id));btn.onclick=()=>{state.homeEdition=id;state.homePage=1;state.selectedDocId=null;renderArchiveHome();};pills.appendChild(btn);}
+      const grid=document.getElementById('home-services');grid.innerHTML='';
+      for(const svc of SERVICES){const btn=document.createElement('button');btn.type='button';btn.className='home-service';const count=docs.filter(d=>d.serviceId===svc.id).length;btn.innerHTML=`<span class="home-service-number">${esc(svc.id.slice(0,2))}.</span><strong>${esc(svc.label)}</strong><span class="home-service-count">${count.toLocaleString()}<small>건</small></span>`;btn.onclick=()=>openHomeService(svc.id);grid.appendChild(btn);}
+      const searching=Boolean(state.homeQuery.trim())||state.homeEdition!=='ALL';
+      const pages=Math.max(1,Math.ceil(docs.length/10));state.homePage=Math.min(state.homePage,pages);
+      const recent=searching?docs.slice((state.homePage-1)*10,state.homePage*10):getRecentDocs(docs);
+      document.getElementById('home-results-heading').textContent=searching?'통합 검색 결과':'최근 업데이트 자료';
+      document.getElementById('home-results-caption').textContent=searching?`${docs.length.toLocaleString()}건 · 날짜 미정 자료 포함`:'자료에 기록된 추가·개정일 순 · 최대 10건';
+      const pager=document.getElementById('home-pagination');pager.innerHTML='';
+      if(searching&&docs.length){pager.innerHTML=`<span>${state.homePage} / ${pages} 페이지</span><div><button type="button" id="home-prev">이전</button> · <button type="button" id="home-next">다음</button></div>`;const prev=document.getElementById('home-prev'),next=document.getElementById('home-next');prev.disabled=state.homePage===1;next.disabled=state.homePage===pages;prev.onclick=()=>{state.homePage--;renderArchiveHome();};next.onclick=()=>{state.homePage++;renderArchiveHome();};}
+      const tbody=document.getElementById('home-recent');tbody.innerHTML='';
+      if(!recent.some(d=>d.id===state.selectedDocId))state.selectedDocId=null;
+      for(const doc of recent){const tr=document.createElement('tr');tr.tabIndex=0;tr.className=doc.id===state.selectedDocId?'selected':'';const svc=SERVICES.find(s=>s.id===doc.serviceId);tr.innerHTML=`<td>${esc(doc.category)}</td><td>${esc(svc?.label||doc.serviceId)}</td><td class="home-document-title">${esc(doc.title)}</td><td>${esc(doc.edition||'미정')}</td><td>${esc(doc.ext)}</td><td>${doc.isConfidential?'<span>사내PC 전용</span>':doc.url?'<button type="button">열기 ↗</button>':'연결 미정'}</td>`;
+        const select=()=>{state.selectedDocId=doc.id;renderArchiveHome();};tr.onclick=select;tr.onkeydown=e=>{if(e.target===tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select();}};
+        const open=tr.querySelector('button');if(open)open.onclick=e=>{e.stopPropagation();select();window.open(doc.url,'_blank','noopener');};tbody.appendChild(tr);}
+      if(!recent.length)tbody.innerHTML='<tr><td colspan="6" class="home-empty">조건에 맞는 자료가 없습니다.</td></tr>';
+      renderInspector();
+    }
+
+    function renderArchiveAll() {
+      renderServiceTree();
+      document.getElementById('archive-home').hidden=!state.archiveHome;
+      document.getElementById('archive-folder').hidden=state.archiveHome;
+      if(state.archiveHome){renderArchiveHome();return;}
+      renderEditionBar();
+      renderArchiveTableAndInspector();
+    }
+
+    // =========================================================================
+    // [모듈 01] 법규 레이더 렌더링
+    // =========================================================================
+    function radarSafeUrl(url){try {const u=new URL(url);return ['https:','http:'].includes(u.protocol)?u.href:'';}catch{return '';}}
+    let radarDetailOrigin=null;
+    function closeRadarDetail(){const panel=document.getElementById('radar-detail-panel');panel.innerHTML='<div class="radar-detail-top"><span>선택 법규 · 근거 및 상세</span></div><div class="radar-detail-body"><p>목록에서 개정사항을 선택하면 요약과 관련 정보를 확인할 수 있습니다.</p></div>';document.querySelectorAll('[data-radar-record]').forEach(btn=>btn.setAttribute('aria-pressed','false'));radarDetailOrigin?.focus();}
+    function renderRadarDetail(record){
+      const b=record.official_summary||{};
+      const section=(title,text)=>text?`<section><h3>${esc(title)}</h3><p>${esc(text)}</p></section>`:'';
+      const changes=Array.isArray(b.changes)?b.changes:[];
+      const insights=Array.isArray(b.work_insights)?b.work_insights:[];
+      const url=radarSafeUrl(record.url);
+      return `<div class="radar-detail-top"><span>선택 자료 · 개정사항 상세</span><button type="button" id="radar-detail-close" aria-label="선택 법규 초기화">선택 해제 ×</button></div>
+        <div class="radar-detail-body"><div class="radar-detail-tag">${esc(record.group||'수집 자료')} · ${esc(b.stage||record.document_category||'진행 단계 미정')}</div><h2 id="radar-detail-title">${esc(record.title)}</h2>
+        <dl><dt>게시일</dt><dd>${esc(b.published_at||record.date||'미정')}</dd><dt>시행일</dt><dd>${esc(b.effective_at||'미정')}</dd><dt>수집 출처</dt><dd>${esc(record.source||'미정')}</dd>${b.checked_at?`<dt>요약 확인일</dt><dd>${esc(b.checked_at)}</dd>`:''}</dl>
+        ${section(b.core_background?'핵심 내용·배경':b.summary?'요약':record.summary_basis==='metadata'?'게시 정보':'수집 내용',b.core_background||b.summary||record.description||'본문 요약 미확인')}
+        ${changes.length?`<section><h3>${['입법예고','행정예고'].includes(b.stage)?'주요 개정사항(안)':'주요 개정사항'}</h3><ul>${changes.map(c=>`<li>${esc(c)}</li>`).join('')}</ul></section>`:''}
+        ${section('개정 사유',b.amendment_reason&&b.amendment_reason!==b.core_background?b.amendment_reason:'')}
+        ${insights.length?`<section><h3>관련 업무</h3>${insights.map(n=>`<div class="radar-insight"><strong>${esc(n.work)}</strong>${n.reason?`<p>${esc(n.reason)}</p>`:''}${Array.isArray(n.changes)&&n.changes.length?`<ul>${n.changes.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>`:''}</div>`).join('')}</section>`:''}
+        <section><h3>출처 및 공식 링크</h3>${url?`<a class="radar-original" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${record.link_type==='direct'?'공식 게시물 열기':'공식 게시판 열기'} ↗</a>`:'<p>공식 링크 미확인</p>'}
+        ${(Array.isArray(b.sources)?b.sources:[]).filter(x=>radarSafeUrl(x.url)).map(x=>`<a class="radar-source" href="${esc(radarSafeUrl(x.url))}" target="_blank" rel="noopener noreferrer">${esc(x.label||'관련 출처')} ↗</a>`).join('')}</section>
+        <p class="radar-detail-status">${record.official_summary?'수집 원문에 근거한 요약':'본문 요약 미확인 · 수집 게시 정보'} · 프로젝트 적용 여부 미승인</p></div>`;
+    }
+    function showRadarDetail(key,origin){
+      const record=(state.radarDB.records||[]).find(r=>r.key===key);if(!record)return;
+      radarDetailOrigin=origin;const panel=document.getElementById('radar-detail-panel');panel.innerHTML=renderRadarDetail(record);document.querySelectorAll('[data-radar-record]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.radarRecord===key)));
+      document.getElementById('radar-detail-close').onclick=closeRadarDetail;panel.focus();
+    }
+    function renderRadar() {
+      const db = state.radarDB;
+      document.getElementById('radar-status-pill').textContent = db.statusText;
+
+      const kpiGrid = document.getElementById('radar-kpi-grid');
+      kpiGrid.innerHTML = db.kpis
+        .map(
+          (k) => `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5">
+            <div class="text-xs font-semibold text-slate-500">${esc(k.label)}</div>
+            <div class="text-2xl font-bold text-slate-900 mt-1.5">${esc(k.value)}</div>
+            <div class="text-xs text-slate-400 mt-1">${esc(k.sub)}</div>
+          </div>
+        `
+        )
+        .join('');
+
+      document.getElementById('radar-highlights-list').innerHTML = db.highlights
+        .map(
+          (h) => `
+          <div class="rounded-xl border border-slate-200/80 bg-slate-50/50 p-4 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-50 text-brand-800 border border-brand-800/20">${esc(h.tag)}</span>
+              <span class="text-xs text-slate-400">${esc(h.agency)} · ${esc(h.date)}</span>
+            </div>
+            <button type="button" data-radar-record="${esc(h.key)}" class="block text-sm font-bold text-slate-900 hover:text-brand-800" style="text-align:left">
+              ${esc(h.title)}
+            </button>
+            <p class="text-xs text-slate-600 leading-relaxed">${esc(h.summary)}</p>
+          </div>
+        `
+        )
+        .join('');
+
+      document.querySelectorAll('[data-radar-record]').forEach(btn=>btn.onclick=()=>showRadarDetail(btn.dataset.radarRecord,btn));
+
+      document.getElementById('radar-category-list').innerHTML = db.categoryUpdates
+        .map(
+          (c) => `
+          <div class="py-3 flex items-center justify-between text-sm">
+            <span class="font-semibold text-slate-800">${esc(c.name)}</span>
+            <div class="flex items-center gap-3 text-xs">
+              <strong class="text-brand-800 font-bold">${esc(c.count)}</strong>
+              <span class="text-slate-400">${esc(c.date)}</span>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+
+      document.getElementById('radar-schedule-list').innerHTML = db.schedules
+        .map(
+          (s) => `
+          <div class="py-3 flex items-center justify-between gap-4 flex-wrap text-sm">
+            <div class="flex items-center gap-3">
+              <span class="font-bold text-brand-800 text-xs w-12">${esc(s.date)}</span>
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">${esc(s.badge)}</span>
+              <span class="font-medium text-slate-800">${esc(s.title)}</span>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    // =========================================================================
+    // [모듈 03] 열관류율 간이 검토기 로직
+    // =========================================================================
+    const U_LIMITS = {
+      nonres: {
+        jungbu1: { wall: 0.170, roof: 0.150, floor: 0.170, window: 1.300 },
+        jungbu2: { wall: 0.240, roof: 0.150, floor: 0.220, window: 1.500 },
+        nambu:   { wall: 0.320, roof: 0.180, floor: 0.250, window: 1.800 },
+        jeju:    { wall: 0.410, roof: 0.250, floor: 0.330, window: 2.200 },
+      },
+      res: {
+        jungbu1: { wall: 0.150, roof: 0.150, floor: 0.150, window: 0.900 },
+        jungbu2: { wall: 0.170, roof: 0.150, floor: 0.170, window: 1.000 },
+        nambu:   { wall: 0.220, roof: 0.180, floor: 0.220, window: 1.200 },
+        jeju:    { wall: 0.290, roof: 0.250, floor: 0.290, window: 1.600 },
+      }
+    };
+
+    function updateUValueCalc() {
+      const usage = document.getElementById('uv-usage').value;
+      const zone = document.getElementById('uv-zone').value;
+      const part = document.getElementById('uv-part').value;
+      const userVal = parseFloat(document.getElementById('uv-design-input').value) || 0;
+
+      const limit = U_LIMITS[usage][zone][part];
+      const pass = userVal > 0 && userVal <= limit;
+      const ratio = limit > 0 ? ((userVal / limit) * 100).toFixed(1) : '0.0';
+
+      document.getElementById('uv-limit-val').textContent = `${limit.toFixed(3)} W/㎡·K`;
+      document.getElementById('uv-user-val').textContent = `${userVal.toFixed(3)} W/㎡·K`;
+      document.getElementById('uv-ratio-val').textContent = `${ratio}%`;
+
+      const badge = document.getElementById('uv-result-badge');
+      if (pass) {
+        badge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200';
+        badge.textContent = '예시 수치 이내 · 법적 적용 미정';
+      } else {
+        badge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200';
+        badge.textContent = '예시 수치 초과 · 법적 적용 미정';
+      }
+    }
+
+    // =========================================================================
+    // [모듈 04] 녹색건축 점수 시뮬레이터 로직
+    // =========================================================================
+    const GSEED_FIELDS = [
+      { id: 'f1', name: '1. 토지이용 및 교통', weight: 0.10, score: 78 },
+      { id: 'f2', name: '2. 에너지 및 환경오염', weight: 0.28, score: 76 },
+      { id: 'f3', name: '3. 재료 및 자원', weight: 0.16, score: 72 },
+      { id: 'f4', name: '4. 물순환 관리', weight: 0.10, score: 75 },
+      { id: 'f5', name: '5. 유지관리', weight: 0.08, score: 80 },
+      { id: 'f6', name: '6. 생태환경', weight: 0.10, score: 70 },
+      { id: 'f7', name: '7. 실내환경', weight: 0.18, score: 75 },
+    ];
+
+    function renderGseedSimulator() {
+      const container = document.getElementById('gseed-sliders-container');
+      container.innerHTML = '';
+
+      GSEED_FIELDS.forEach((f) => {
+        const weighted = (f.score * f.weight).toFixed(2);
+        const row = document.createElement('div');
+        row.className = 'space-y-1.5';
+        row.innerHTML = `
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-slate-800">${esc(f.name)} <span class="text-slate-400 font-normal">(가중치 ${(f.weight * 100).toFixed(0)}%)</span></span>
+            <span class="text-slate-600">취득 <strong class="text-slate-900">${f.score}점</strong> → 환산 <strong class="text-brand-800">${weighted}점</strong></span>
+          </div>
+          <input type="range" min="0" max="100" value="${f.score}" class="w-full accent-brand-800 cursor-pointer" />
+        `;
+        row.querySelector('input').addEventListener('input', (e) => {
+          f.score = Number(e.target.value);
+          renderGseedSimulator();
+        });
+        container.appendChild(row);
+      });
+
+      const total = GSEED_FIELDS.reduce((acc, f) => acc + f.score * f.weight, 0);
+      document.getElementById('gseed-total-score').innerHTML = `${total.toFixed(1)}<span class="text-base font-medium text-slate-400 ml-1">점</span>`;
+
+      const pill = document.getElementById('gseed-grade-pill');
+      if (total >= 74) {
+        pill.textContent = '예시 점수 합계 · 인증등급 미판정';
+      } else if (total >= 66) {
+        pill.textContent = '예시 점수 합계 · 인증등급 미판정';
+      } else if (total >= 58) {
+        pill.textContent = '예시 점수 합계 · 인증등급 미판정';
+      } else if (total >= 50) {
+        pill.textContent = '예시 점수 합계 · 인증등급 미판정';
+      } else {
+        pill.textContent = '예시 점수 합계 · 인증등급 미판정';
+      }
+    }
+
+    // =========================================================================
+    // 이벤트 바인딩 & 초기화
+    // =========================================================================
+    function bindEvents() {
+      document.querySelectorAll('.module-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchModule(btn.dataset.module));
+      });
+
+      document.getElementById('btn-brand-reset').addEventListener('click', () => {
+        switchModule('archive');
+        state.archiveHome=true; state.selectedDocId=null;
+        state.selectedServiceId = '01_녹색건축인증';
+        state.expandedServiceId = '01_녹색건축인증';
+        state.selectedSubCategory = '법규·인증기준';
+        state.selectedEdition = 'ALL';
+        state.searchQuery = '';
+        document.getElementById('archive-search-input').value = '';
+        renderArchiveAll();
+      });
+
+      document.getElementById('btn-all-services').addEventListener('click', () => {
+        state.archiveHome=true;state.selectedDocId=null;
+        state.selectedServiceId = 'ALL';
+        state.selectedSubCategory = '법규·인증기준';
+        state.currentPage = 1;
+        renderArchiveAll();
+      });
+
+      document.getElementById('archive-search-input').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        state.currentPage = 1;
+        renderArchiveTableAndInspector();
+      });
+
+      document.getElementById('filter-usage').addEventListener('change', (e) => {
+        state.filterUsage = e.target.value;
+        state.currentPage = 1;
+        renderArchiveTableAndInspector();
+      });
+
+      document.getElementById('filter-ext').addEventListener('change', (e) => {
+        state.filterExt = e.target.value;
+        state.currentPage = 1;
+        renderArchiveTableAndInspector();
+      });
+
+      document.getElementById('toggle-fav-only').addEventListener('click', () => {
+        state.onlyFav = !state.onlyFav;
+        state.currentPage = 1;
+        renderArchiveTableAndInspector();
+      });
+
+      document.getElementById('toggle-verified-only').addEventListener('click', () => {
+        state.onlyVerified = !state.onlyVerified;
+        state.currentPage = 1;
+        renderArchiveTableAndInspector();
+      });
+
+      document.getElementById('toggle-web-only').addEventListener('click', () => {
+        state.onlyWebOpen = !state.onlyWebOpen;
+        state.currentPage = 1;
+        renderArchiveTableAndInspector();
+      });
+
+      document.getElementById('btn-reset-filters').addEventListener('click', () => {
+        state.selectedEdition = 'ALL';
+        state.filterUsage = 'ALL';
+        state.filterExt = 'ALL';
+        state.searchQuery = '';
+        state.onlyFav = false;
+        state.onlyVerified = false;
+        state.onlyWebOpen = false;
+        state.currentPage = 1;
+        document.getElementById('archive-search-input').value = '';
+        document.getElementById('filter-usage').value = 'ALL';
+        document.getElementById('filter-ext').value = 'ALL';
+        renderArchiveAll();
+      });
+
+      // 열관류율 이벤트
+      ['uv-usage', 'uv-zone', 'uv-part', 'uv-design-input'].forEach((id) => {
+        document.getElementById(id).addEventListener('input', updateUValueCalc);
+        document.getElementById(id).addEventListener('change', updateUValueCalc);
+      });
+
+      // 녹색점수 초기화
+      document.getElementById('btn-gseed-reset').addEventListener('click', () => {
+        const defaults = [78, 76, 72, 75, 80, 70, 75];
+        GSEED_FIELDS.forEach((f, idx) => { f.score = defaults[idx]; });
+        renderGseedSimulator();
+      });
+
+      // 연동 가이드 모달
+      const modal = document.getElementById('sync-guide-modal');
+      const openModal = () => { modal.classList.remove('hidden'); modal.classList.add('flex'); };
+      const closeModal = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
+      document.getElementById('btn-open-sync-guide').addEventListener('click', openModal);
+      document.getElementById('btn-header-guide').addEventListener('click', openModal);
+      document.getElementById('btn-close-guide-x').addEventListener('click', closeModal);
+      document.getElementById('btn-close-guide-ok').addEventListener('click', closeModal);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.activeModule==='radar'&&document.getElementById('radar-detail-close'))closeRadarDetail();});
+      bindEvents();
+      await loadPortalData();
+      renderArchiveAll();
+      renderRadar();
+      updateUValueCalc();
+      renderGseedSimulator();
+      switchModule(state.activeModule);
+    });
+  </script>
+</body>
+</html>

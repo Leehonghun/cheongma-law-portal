@@ -40,10 +40,20 @@ def build(root=ROOT):
         raise ValueError('Public output must be empty; use a fresh build directory')
     (out / 'data').mkdir(parents=True, exist_ok=True)
     (out / 'archive-files').mkdir(exist_ok=True)
-    shutil.copyfile(root / 'index.html', out / 'index.html')
-    if (root / 'radar-classic.html').is_file():
+    incoming = (root / 'index.html').read_text(encoding='utf-8')
+    shell = root / 'portal-shell.html'
+    shutil.copyfile(shell if shell.is_file() else root / 'index.html', out / 'index.html')
+    snapshot = re.search(r'<script id="radar-data" type="application/json">(.*?)</script>', incoming, re.S)
+    if snapshot:
+        data = json.loads(snapshot[1])
+        if not isinstance(data.get('records'), list) or len(data['records']) < 100:
+            raise ValueError('Incoming collector snapshot incomplete')
+        (out / 'data/radar.json').write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
+        (out / 'radar-classic.html').write_text(incoming, encoding='utf-8')
+    if not snapshot and (root / 'radar-classic.html').is_file():
         shutil.copyfile(root / 'radar-classic.html', out / 'radar-classic.html')
-    shutil.copyfile(root / 'data/radar.json', out / 'data/radar.json')
+    if not snapshot:
+        shutil.copyfile(root / 'data/radar.json', out / 'data/radar.json')
     data = dict(mode='public', services=registry.get('services', []), rows=[r for r, _ in validated])
     (out / 'data/archive.json').write_text(json.dumps(data, ensure_ascii=False), encoding='utf-8')
     for row, path in validated:
