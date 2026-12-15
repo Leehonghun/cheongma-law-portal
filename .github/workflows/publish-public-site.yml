@@ -32,6 +32,7 @@ jobs:
       - name: Validate Pages bundle and JavaScript
         run: |
           python tests/pages_bundle_test.py
+          node tests/portal_ui_test.cjs
           python scripts/build_public_site.py
           node --check /tmp/cheongma-portal-check.js
 

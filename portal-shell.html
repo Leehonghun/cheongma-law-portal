@@ -123,7 +123,7 @@
 .radar-source{display:block;font-size:11px;color:#1B4332;margin-top:12px;overflow-wrap:anywhere;}
 .radar-insight{margin-bottom:16px;}.radar-insight strong{font-size:12px;}
 .radar-detail-status{margin-top:20px;font-size:10px!important;color:#85887F!important;}
-</style></head>
+</style><style>.local-folder-branch{margin-left:7px;padding-left:7px;border-left:1px solid #E5E4DF;min-width:0}.local-folder-row{padding:2px 0}.local-folder-row summary{display:flex;align-items:center;gap:3px;cursor:pointer}.local-folder-row summary:before{content:'▸';font-size:10px;color:#8b9285}.local-folder-row details[open]>summary:before{content:'▾'}.local-folder-button{font-size:11px;line-height:1.6;text-align:left;padding:5px 4px;border-radius:5px;white-space:normal;overflow-wrap:anywhere;color:#646c60;max-width:100%}.local-folder-button:hover,.local-folder-button.selected{background:#EDF3EE;color:#1B4332}.local-folder-caption{font-size:11px;line-height:1.7;color:#757d70;overflow-wrap:anywhere}</style><style>.law-inspector-label{font-size:11px;font-weight:600;letter-spacing:.03em;color:#7c8577}.law-inspector-title{font-size:20px;font-weight:700;line-height:1.65;letter-spacing:-.03em;color:#1B4332;margin-top:12px}.law-inspector-date{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid #E5E4DF}.law-inspector-date>span{font-size:12px;color:#777e70}.law-inspector-date strong{font-size:19px;font-weight:600;color:#252b22}.law-inspector-date small{font-size:11px;color:#8b9284}.law-inspector-section{padding:22px 0;border-bottom:1px solid #E5E4DF}.law-inspector-section h3{font-size:12px;font-weight:700;color:#1B4332;margin-bottom:13px}.law-inspector-section ul{list-style:disc;padding-left:16px}.law-inspector-section li{font-size:12px;color:#4c5547;line-height:1.9;margin-bottom:12px;overflow-wrap:anywhere}.law-inspector-empty,.law-inspector-file{font-size:12px;line-height:1.9;color:#888f80;overflow-wrap:anywhere}.law-inspector-source,.law-inspector-foot{font-size:10px;line-height:1.9;color:#8d9487;margin-top:15px}.law-inspector-open{display:block;background:#1B4332;color:#fff;text-align:center;padding:12px;font-size:12px;border-radius:7px;margin-top:15px;font-weight:600}.law-inspector-link{display:block;color:#1B4332;font-size:11px;margin-top:14px}.law-inspector-section summary{font-size:11px;color:#1B4332;cursor:pointer;margin-bottom:10px}</style></head>
 <body class="min-h-screen flex flex-col lg:flex-row antialiased selection:bg-brand-100 selection:text-brand-900">
 
   <!-- =====================================================================
@@ -394,7 +394,7 @@
               id="toggle-web-only"
               class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
             >
-              웹 바로열기 가능만
+              열기·다운로드 가능만
             </button>
           </div>
         </div>
@@ -695,7 +695,7 @@
       activeModule: ['127.0.0.1','localhost'].includes(location.hostname) ? 'archive' : 'radar', // 'radar' | 'archive' | 'uvalue' | 'gseed'
       archiveDB: [...DEFAULT_ARCHIVE_DB],
       radarDB: { ...DEFAULT_RADAR_DB },
-      archiveHome: true, homeQuery: '', homeEdition: 'ALL', homePage: 1,
+      archiveHome: true, homeQuery: '', homeEdition: 'ALL', homePage: 1, selectedFolderPath: '',
       selectedServiceId: '01_녹색건축인증', // 'ALL' 또는 서비스 ID
       expandedServiceId: '',
       selectedSubCategory: '법규·인증기준',
@@ -722,8 +722,10 @@ function normalizeArchiveRow(r, localMode) {
   const raw = typeof r.url === 'string' ? r.url : '';
   const publicPath = /^\.\/archive-files\/[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9]+)?$/.test(raw);
   const localPath = localMode && /^\.\/local-files\/[a-f0-9]{24}$/.test(raw);
-  return {...r, serviceId:r.service, fileName, isConfidential:restricted,
-    url:restricted ? '' : ((publicPath || localPath) ? raw : ''),
+  const body=typeof r.law_body_url==='string'?r.law_body_url:'';
+  const bodyAllowed=(localMode&&/^\.\/local-files\/[a-f0-9]{24}$/.test(body))||(!restricted&&/^\.\/archive-files\/[a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9]+)?$/.test(body));
+  return {...r, law_body_url:bodyAllowed?body:'', serviceId:r.service, fileName, isConfidential:restricted,
+    url:(localPath && r.local_read_allowed === true) ? raw : (restricted ? '' : ((publicPath || localPath) ? raw : '')),
     verified:r.status === '공식배포 근거 확인', officialUrl:/^https?:\/\//.test(r.source || '') ? r.source : '', fav:false};
 }
 async function loadPortalData(){const badge=document.getElementById('data-source-badge');try{const res=await fetch('./data/archive.json',{cache:'no-store'});if(!res.ok)throw Error('목록 연결 실패');const json=await res.json();const rows=Array.isArray(json)?json:json.rows||[];state.archiveDB=rows.map(r=>normalizeArchiveRow(r,json.mode==='local-only' && ['127.0.0.1','localhost'].includes(location.hostname)));state.selectedDocId=null;badge.textContent=(json.mode==='local-only'?'PC 연결 자료 ':'공개 자료 ')+rows.length.toLocaleString()+'건'}catch(e){state.archiveDB=[];badge.textContent='자료 연결 대기'}try{const res=await fetch('./data/radar.json',{cache:'no-store'});const d=await res.json();const count={};for(const r of d.records)for(const c of r.work_categories||[r.group])count[c]=(count[c]||0)+1;state.radarDB={records:d.records,statusText:'공식 수집 스냅샷 '+d.generated_at,kpis:[{label:'대상 사이트',value:d.summary.target_sites,sub:'등록 대상'},{label:'수집 성공 경로',value:d.source_success+'/'+d.source_active,sub:'정상 수집 기관 비율'},{label:'업무 관련 게시물',value:d.records.length,sub:'목록 기반 수집 자료'},{label:'지역 검색 확인',value:d.summary.city_query_last_success+'/'+d.summary.city_query_total,sub:'마지막 점검 기준'}],highlights:d.records.slice(0,5).map(r=>({key:r.key,tag:r.group,agency:r.source,date:r.date,title:r.title,url:r.url,summary:r.description||'원문 확인 전'})),categoryUpdates:Object.entries(count).map(([name,n])=>({name,count:n+'건',date:''})),schedules:[]}}catch(e){state.radarDB=DEFAULT_RADAR_DB}}
@@ -786,14 +788,41 @@ async function loadPortalData(){const badge=document.getElementById('data-source
         if (state.filterExt !== 'ALL' && doc.ext !== state.filterExt) return false;
         if (state.onlyFav && !state.favorites.has(doc.id)) return false;
         if (state.onlyVerified && !doc.verified) return false;
-        if (state.onlyWebOpen && (doc.isConfidential || !doc.url)) return false;
+        if (state.onlyWebOpen && !doc.url) return false;
+        if(state.selectedFolderPath && doc.folderPath!==state.selectedFolderPath && !(doc.folderPath||'').startsWith(state.selectedFolderPath+'/')) return false;
 
         if (q) {
-          const hay = `${doc.title} ${doc.fileName} ${doc.edition} ${doc.category} ${doc.usage} ${doc.basis}`.toLowerCase();
+          const hay = `${doc.title} ${doc.fileName} ${doc.edition} ${doc.category} ${doc.usage} ${doc.basis} ${doc.folderPath||''} ${doc.kind||''}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
       });
+    }
+
+
+    function openLocalFolder(service,category,path){
+      state.archiveHome=false;state.selectedServiceId=service;state.expandedServiceId=service;state.selectedSubCategory=category;
+      state.selectedFolderPath=path;state.selectedEdition='ALL';state.selectedDocId=null;state.currentPage=1;state.searchQuery='';state.filterUsage='ALL';state.filterExt='ALL';state.onlyFav=false;state.onlyVerified=false;state.onlyWebOpen=false;
+      document.getElementById('archive-search-input').value='';document.getElementById('filter-usage').value='ALL';document.getElementById('filter-ext').value='ALL';renderArchiveAll();
+    }
+    function renderLocalFolderTree(service,category){
+      const docs=state.archiveDB.filter(d=>d.serviceId===service&&d.category===category);
+      const paths=[...new Set(docs.map(d=>d.folderPath||'기타'))];
+      function build(prefix){
+        const box=document.createElement('div');box.className='local-folder-branch';
+        const depth=prefix?prefix.split('/').length:0;
+        const names=[...new Set(paths.filter(p=>!prefix||p.startsWith(prefix+'/')).map(p=>p.split('/')[depth]).filter(Boolean))].sort();
+        for(const name of names){
+          const full=prefix?prefix+'/'+name:name;
+          const nested=paths.some(p=>p.startsWith(full+'/'));
+          const row=document.createElement('div');row.className='local-folder-row';
+          const btn=document.createElement('button');btn.type='button';btn.title=full;btn.textContent=name+' ('+docs.filter(d=>d.folderPath===full||(d.folderPath||'').startsWith(full+'/')).length+')';btn.className='local-folder-button'+(state.selectedFolderPath===full?' selected':'');btn.onclick=()=>openLocalFolder(service,category,full);
+          if(nested){const detail=document.createElement('details');detail.open=state.selectedFolderPath===full||state.selectedFolderPath.startsWith(full+'/');const summary=document.createElement('summary');summary.appendChild(btn);detail.appendChild(summary);detail.appendChild(build(full));row.appendChild(detail);}else row.appendChild(btn);
+          box.appendChild(row);
+        }
+        return box;
+      }
+      return build('');
     }
 
     function renderServiceTree() {
@@ -830,6 +859,7 @@ async function loadPortalData(){const badge=document.getElementById('data-source
           state.archiveHome=false; state.selectedDocId=null;
           state.selectedServiceId = svc.id;
           state.expandedServiceId = isExpanded && isSelected ? '' : svc.id;
+          state.selectedFolderPath='';
           state.selectedSubCategory = '법규·인증기준';
           state.currentPage = 1;
           renderArchiveAll();
@@ -840,7 +870,7 @@ async function loadPortalData(){const badge=document.getElementById('data-source
         if (isExpanded) {
           const subList = document.createElement('div');
           subList.className = 'mt-1 ml-3 pl-2.5 border-l border-slate-200 space-y-0.5 py-1';
-          SUB_CATEGORIES.forEach((sub) => {
+          [...SUB_CATEGORIES,...['프로젝트 자료','참고자료'].filter(c=>state.archiveDB.some(d=>d.serviceId===svc.id&&d.category===c))].forEach((sub) => {
             const subActive = isSelected && state.selectedSubCategory === sub;
             const subBtn = document.createElement('button');
             subBtn.type = 'button';
@@ -849,8 +879,10 @@ async function loadPortalData(){const badge=document.getElementById('data-source
                 ? 'bg-brand-50 text-brand-800 font-bold'
                 : 'text-slate-500 hover:text-slate-900 hover:bg-slate-50'
             }`;
-            subBtn.textContent = sub;
+            subBtn.textContent = sub+(['프로젝트 자료','참고자료'].includes(sub)?' ('+state.archiveDB.filter(d=>d.serviceId===svc.id&&d.category===sub).length+')':'');
             subBtn.addEventListener('click', () => {
+              if(['프로젝트 자료','참고자료'].includes(sub)){openLocalFolder(svc.id,sub,'');return;}
+              state.selectedFolderPath='';
               state.archiveHome=false; state.selectedDocId=null;
           state.selectedServiceId = svc.id;
               state.selectedSubCategory = sub;
@@ -858,6 +890,7 @@ async function loadPortalData(){const badge=document.getElementById('data-source
               renderArchiveAll();
             });
             subList.appendChild(subBtn);
+            if(subActive&&['프로젝트 자료','참고자료'].includes(sub))subList.appendChild(renderLocalFolderTree(svc.id,sub));
           });
           wrap.appendChild(subList);
         }
@@ -912,7 +945,7 @@ async function loadPortalData(){const badge=document.getElementById('data-source
       // 상단 제목 및 브레드크럼 업데이트
       const svcObj = SERVICES.find((s) => s.id === state.selectedServiceId);
       const svcTitle = svcObj ? svcObj.label : '전체 전문 용역 통합 자료실';
-      document.getElementById('archive-breadcrumb').textContent = `업무자료실 / ${svcTitle} / ${state.selectedSubCategory}`;
+      document.getElementById('archive-breadcrumb').textContent = `업무자료실 / ${svcTitle} / ${state.selectedSubCategory}${state.selectedFolderPath?' / '+state.selectedFolderPath:''}`;
       document.getElementById('archive-heading').textContent = svcTitle;
       document.getElementById('archive-count-text').textContent = `검색 결과 ${total}건`;
 
@@ -996,7 +1029,7 @@ async function loadPortalData(){const badge=document.getElementById('data-source
             </td>
             <td class="py-4 pl-3 pr-4 text-right whitespace-nowrap">
               ${
-                (doc.isConfidential || !doc.url)
+                (!doc.url)
                   ? `<span class="text-[11px] font-semibold text-slate-400">${doc.isConfidential ? '사내PC 전용' : '공개 연결 미정'}</span>`
                   : `<button type="button" class="open-doc-btn text-xs font-bold text-brand-800 hover:underline">열기 ↗</button>`
               }
@@ -1026,7 +1059,7 @@ async function loadPortalData(){const badge=document.getElementById('data-source
               e.stopPropagation();
               state.selectedDocId = doc.id;
               renderArchiveTableAndInspector();
-              if(doc.url&&!doc.isConfidential)window.open(doc.url,'_blank','noopener');
+              if(doc.url)window.open(doc.url,'_blank','noopener');
             });
           }
 
@@ -1058,6 +1091,28 @@ async function loadPortalData(){const badge=document.getElementById('data-source
       renderInspector();
     }
 
+
+    function renderLawInspector(doc){
+      const confirmed=doc.law_date_verified===true&&/^\d{4}-\d{2}-\d{2}$/.test(doc.law_effective_date||'');
+      const date=confirmed?doc.law_effective_date:'미정';
+      const clauses=confirmed&&Array.isArray(doc.law_commencement_clauses)?doc.law_commencement_clauses:[];
+      const items=list=>list.map(c=>`<li>${esc(c)}</li>`).join('');
+      const official=/^https?:\/\//.test(doc.officialUrl||'')?doc.officialUrl:'';
+      return `<div class="law-inspector-label">기준 법규 · 시행 정보</div>
+        <h2 class="law-inspector-title">${esc(doc.law_name||doc.title)}</h2>
+        <div class="law-inspector-date"><span>시행일</span><strong>${esc(date)}</strong>${doc.law_announcement?`<small>${esc(doc.law_announcement)}</small>`:''}</div>
+        <section class="law-inspector-section"><h3>시행·적용 내용</h3>
+          ${clauses.length?`<ul>${items(clauses.slice(0,3))}</ul>${clauses.length>3?`<details><summary>시행 관련 조항 더 보기 (${clauses.length-3})</summary><ul>${items(clauses.slice(3))}</ul></details>`:''}`:'<p class="law-inspector-empty">미정 · 이 판본의 시행 및 경과조치 내용이 확인되지 않았습니다.</p>'}
+          ${doc.law_supplement_heading?`<div class="law-inspector-source">${esc(doc.law_supplement_heading)} 원문 발췌</div>`:''}
+        </section>
+        <section class="law-inspector-section"><h3>선택한 원문</h3><p class="law-inspector-file">${esc(doc.fileName)}</p>
+          ${doc.url?`<a class="law-inspector-open" href="${esc(doc.url)}" target="_blank" rel="noopener noreferrer">${['PDF','JPG','JPEG','PNG'].includes(doc.ext)?'선택 원문 보기':'선택 원문 다운로드'} ↗</a>`:'<p class="law-inspector-empty">원문 연결 미정</p>'}
+          ${doc.law_body_url&&doc.law_body_url!==doc.url?`<a class="law-inspector-link" href="${esc(doc.law_body_url)}" target="_blank" rel="noopener noreferrer">법령 본문·전체 부칙 보기 ↗</a>`:''}
+          ${official?`<a class="law-inspector-link" href="${esc(official)}" target="_blank" rel="noopener noreferrer">공식 출처 ↗</a>`:''}
+        </section>
+        <div class="law-inspector-foot">${confirmed?'공식 수집 원문의 시행일 표기 기준':'시행일을 파일명·수집일로 추정하지 않습니다.'} · 프로젝트 적용 미승인</div>`;
+    }
+
     function renderInspector() {
       const box = document.getElementById('inspector-content');
       const doc = state.archiveDB.find((d) => d.id === state.selectedDocId) ;
@@ -1066,6 +1121,7 @@ async function loadPortalData(){const badge=document.getElementById('data-source
         return;
       }
 
+      if(doc.category==='법규·인증기준'){box.innerHTML=renderLawInspector(doc);return;}
       const svcObj = SERVICES.find((s) => s.id === doc.serviceId);
       const svcName = svcObj ? svcObj.label : doc.serviceId;
 
@@ -1089,6 +1145,8 @@ async function loadPortalData(){const badge=document.getElementById('data-source
           </div>
           <h3 class="text-base font-bold text-slate-900 leading-snug">${esc(doc.title)}</h3>
           <p class="text-xs text-slate-400 break-all">${esc(doc.fileName)}</p>
+          ${doc.folderPath?`<p class="local-folder-caption">${esc(doc.category)} / ${esc(doc.folderPath)}</p>`:''}
+          ${doc.local_reference?'<p class="local-folder-caption">사내PC 전용 · 외부 운영 사이트에는 업로드되지 않은 자료입니다.</p>':''}
         </div>
 
         <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-2.5 text-xs">
@@ -1111,7 +1169,7 @@ async function loadPortalData(){const badge=document.getElementById('data-source
         </div>
 
         <div class="space-y-2">
-          <span class="text-[11px] font-bold text-slate-500 block">연결 경로 (GitHub 상대경로 방식)</span>
+          <span class="text-[11px] font-bold text-slate-500 block">파일 연결</span>
           <div class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-[11px] font-mono text-slate-600 break-all">
             ${doc.isConfidential ? '사내PC 전용 보관 (외부 업로드 제외)' : esc(doc.url)}
           </div>
@@ -1119,7 +1177,7 @@ async function loadPortalData(){const badge=document.getElementById('data-source
 
         <div class="space-y-2 pt-1">
           ${
-            (doc.isConfidential || !doc.url)
+            (!doc.url)
               ? `<div class="w-full py-2.5 px-4 rounded-xl bg-slate-100 text-slate-500 text-xs font-bold text-center">
                    ${doc.isConfidential ? '사내PC 전용 · 회사 PC에서 확인' : '공개 파일 연결 미정'}
                  </div>`
@@ -1130,7 +1188,7 @@ async function loadPortalData(){const badge=document.getElementById('data-source
                    id="btn-inspector-open"
                    class="block w-full py-2.5 px-4 rounded-xl bg-brand-800 hover:bg-brand-900 text-white text-xs font-bold text-center transition-colors"
                  >
-                   문서 바로 열기 (${esc(doc.ext)}) ↗
+                   ${['PDF','JPG','JPEG','PNG','GIF','BMP'].includes(doc.ext)?'문서 바로 열기':'파일 다운로드'} (${esc(doc.ext)}) ↗
                  </a>`
           }
 
@@ -1180,7 +1238,7 @@ async function loadPortalData(){const badge=document.getElementById('data-source
     }
     function getHomeDocs(){
       const q=state.homeQuery.trim().toLowerCase();
-      return state.archiveDB.filter(d=>matchesHomeEdition(d,state.homeEdition)&&(!q||[d.title,d.fileName,d.edition,d.category,d.usage,d.basis,SERVICES.find(s=>s.id===d.serviceId)?.label].join(' ').toLowerCase().includes(q)));
+      return state.archiveDB.filter(d=>matchesHomeEdition(d,state.homeEdition)&&(!q||[d.title,d.fileName,d.edition,d.category,d.usage,d.basis,d.folderPath,d.kind,SERVICES.find(s=>s.id===d.serviceId)?.label].join(' ').toLowerCase().includes(q)));
     }
     function getRecentDocs(docs){
       const stamp=d=>Date.parse(d.updated_at||d.added_at||d.date||'')||0;
@@ -1188,7 +1246,7 @@ async function loadPortalData(){const badge=document.getElementById('data-source
     }
     function openHomeService(id){
       state.archiveHome=false;state.selectedServiceId=id;state.expandedServiceId=id;
-      state.selectedSubCategory='법규·인증기준';state.selectedEdition='ALL';state.searchQuery='';state.filterUsage='ALL';state.filterExt='ALL';
+      state.selectedFolderPath='';state.selectedSubCategory='법규·인증기준';state.selectedEdition='ALL';state.searchQuery='';state.filterUsage='ALL';state.filterExt='ALL';
       state.onlyFav=false;state.onlyVerified=false;state.onlyWebOpen=false;state.currentPage=1;state.selectedDocId=null;
       document.getElementById('archive-search-input').value='';document.getElementById('filter-usage').value='ALL';document.getElementById('filter-ext').value='ALL';
       renderArchiveAll();
@@ -1218,7 +1276,7 @@ async function loadPortalData(){const badge=document.getElementById('data-source
       if(searching&&docs.length){pager.innerHTML=`<span>${state.homePage} / ${pages} 페이지</span><div><button type="button" id="home-prev">이전</button> · <button type="button" id="home-next">다음</button></div>`;const prev=document.getElementById('home-prev'),next=document.getElementById('home-next');prev.disabled=state.homePage===1;next.disabled=state.homePage===pages;prev.onclick=()=>{state.homePage--;renderArchiveHome();};next.onclick=()=>{state.homePage++;renderArchiveHome();};}
       const tbody=document.getElementById('home-recent');tbody.innerHTML='';
       if(!recent.some(d=>d.id===state.selectedDocId))state.selectedDocId=null;
-      for(const doc of recent){const tr=document.createElement('tr');tr.tabIndex=0;tr.className=doc.id===state.selectedDocId?'selected':'';const svc=SERVICES.find(s=>s.id===doc.serviceId);tr.innerHTML=`<td>${esc(doc.category)}</td><td>${esc(svc?.label||doc.serviceId)}</td><td class="home-document-title">${esc(doc.title)}</td><td>${esc(doc.edition||'미정')}</td><td>${esc(doc.ext)}</td><td>${doc.isConfidential?'<span>사내PC 전용</span>':doc.url?'<button type="button">열기 ↗</button>':'연결 미정'}</td>`;
+      for(const doc of recent){const tr=document.createElement('tr');tr.tabIndex=0;tr.className=doc.id===state.selectedDocId?'selected':'';const svc=SERVICES.find(s=>s.id===doc.serviceId);tr.innerHTML=`<td>${esc(doc.category)}</td><td>${esc(svc?.label||doc.serviceId)}</td><td class="home-document-title">${esc(doc.title)}</td><td>${esc(doc.edition||'미정')}</td><td>${esc(doc.ext)}</td><td>${doc.isConfidential?'<span>사내PC 전용</span> ':''}${doc.url?'<button type="button">열기 ↗</button>':'연결 미정'}</td>`;
         const select=()=>{state.selectedDocId=doc.id;renderArchiveHome();};tr.onclick=select;tr.onkeydown=e=>{if(e.target===tr&&(e.key==='Enter'||e.key===' ')){e.preventDefault();select();}};
         const open=tr.querySelector('button');if(open)open.onclick=e=>{e.stopPropagation();select();window.open(doc.url,'_blank','noopener');};tbody.appendChild(tr);}
       if(!recent.length)tbody.innerHTML='<tr><td colspan="6" class="home-empty">조건에 맞는 자료가 없습니다.</td></tr>';
@@ -1434,7 +1492,8 @@ async function loadPortalData(){const badge=document.getElementById('data-source
         state.archiveHome=true; state.selectedDocId=null;
         state.selectedServiceId = '01_녹색건축인증';
         state.expandedServiceId = '01_녹색건축인증';
-        state.selectedSubCategory = '법규·인증기준';
+        state.selectedFolderPath='';
+          state.selectedSubCategory = '법규·인증기준';
         state.selectedEdition = 'ALL';
         state.searchQuery = '';
         document.getElementById('archive-search-input').value = '';
@@ -1444,7 +1503,8 @@ async function loadPortalData(){const badge=document.getElementById('data-source
       document.getElementById('btn-all-services').addEventListener('click', () => {
         state.archiveHome=true;state.selectedDocId=null;
         state.selectedServiceId = 'ALL';
-        state.selectedSubCategory = '법규·인증기준';
+        state.selectedFolderPath='';
+          state.selectedSubCategory = '법규·인증기준';
         state.currentPage = 1;
         renderArchiveAll();
       });
